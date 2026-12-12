@@ -9,7 +9,7 @@
 @media(prefers-color-scheme:dark){:root{--bg:#101715;--card:#18221f;--ink:#e8eeeb;--mut:#9aaaa3;--line:#2c3a35;--ac:#59c2c6;--ok:#62b987;--wa:#e0a54a;--er:#f08a80;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
-main{max-width:860px;margin:0 auto;padding:16px 14px 48px}
+main{max-width:1120px;margin:0 auto;padding:16px 18px 48px}
 h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;margin:0}
 h1{font-size:1.7rem;line-height:1.2}
 h2{font-size:1.25rem;margin:22px 0 8px}
@@ -44,20 +44,42 @@ button.l{background:none;border:0;color:var(--ac);cursor:pointer;padding:0;text-
 .tag.w{color:var(--wa);border-color:var(--wa)}
 .rc p{margin:4px 0}
 .grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.quick{margin-left:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.quick{margin-left:0}.ctl{grid-template-columns:1fr}}
 label{display:block;font-size:.92rem;color:var(--mut);margin-top:10px}
 .cks{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
 .cks label{margin:0;color:var(--ink);display:flex;gap:6px;align-items:center}
 .cks input,.chk input{width:auto}
 .chk{display:flex;gap:8px;align-items:center;color:var(--ink);margin:8px 0}
-.ctl{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:8px 0}
+.ctl{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:8px 0}
+.carbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.carbar select{width:auto;min-width:min(100%,260px);flex:1}
+.carbar button{white-space:nowrap}
+.cardtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.cardtop p{margin:2px 0}
+.more{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.danger{color:var(--er)!important}
+.dialog{width:min(94vw,480px);border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:20px}
+.dialog::backdrop{background:#0009}
+.dialog form{margin:0}
+.dialog .actions{justify-content:flex-end}
+.hint{font-size:.85rem;color:var(--mut)}
+.sort{display:flex;gap:10px;align-items:center;margin:10px 0}
+.sort label{margin:0;white-space:nowrap}
+@media(min-width:900px){main{padding-top:26px}.history-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.own{grid-column:1/-1}}
+@media(max-width:600px){main{padding:10px 10px 32px}.ctl{grid-template-columns:1fr}.now{align-items:flex-start}.quick{width:100%}.quick input{min-width:0;flex:1}.carbar select{width:100%;flex-basis:100%}.top{align-items:flex-start}}
 </style>
 </head>
 <body>
 <main>
 <header>
  <h1>Servisní knížka</h1>
- <p class="sub">Citroën SpaceTourer 2.0 BlueHDi 150, manuál · první registrace 01.08.2017 · VIN VF7VEAHX…</p>
+ <p class="sub" id="vehicleInfo"></p>
+ <div class="carbar">
+  <label for="carPick" style="margin:0">Vozidlo</label><select id="carPick" aria-label="Vybrat vozidlo"></select>
+  <button class="b" id="manageCars">Spravovat vozidla</button>
+  <label for="language" style="margin:0">Jazyk</label><select id="language" aria-label="Jazyk"><option value="cs">Česky</option><option value="de">Původní / Deutsch</option></select>
+ </div>
  <div class="now">
   <div><b id="km"></b><small id="kmd"></small></div>
   <div class="quick"><input id="qk" type="number" inputmode="numeric" placeholder="stav tachometru, km" aria-label="Aktuální stav tachometru"><button class="b" id="qb">Zapsat nájezd</button></div>
@@ -68,12 +90,14 @@ label{display:block;font-size:.92rem;color:var(--mut);margin-top:10px}
  <button role="tab" data-t="hi">Historie</button>
  <button role="tab" data-t="ad">Nový záznam</button>
  <button role="tab" data-t="bk">Záloha</button>
+ <button role="tab" data-t="cars">Vozidla</button>
 </nav>
 
+<div id="intervalControls" class="sort"><label for="order">Řadit intervaly podle</label><select id="order" aria-label="Řadit zbývající intervaly"><option value="time">Nejdřív podle času</option><option value="distance">Nejdřív podle vzdálenosti</option></select></div>
 <section id="iv"></section>
 
 <section id="hi" hidden>
- <div class="ctl"><input id="q" type="search" placeholder="Hledat (díl, servis, popis…)" aria-label="Hledat"><select id="tf" aria-label="Typ"></select></div>
+ <div class="ctl"><input id="q" type="search" placeholder="Hledat (díl, servis, popis…)" aria-label="Hledat"><select id="tf" aria-label="Typ"></select><select id="historyOrder" aria-label="Řadit historii"></select></div>
  <div id="hl"></div>
 </section>
 
@@ -92,10 +116,26 @@ label{display:block;font-size:.92rem;color:var(--mut);margin-top:10px}
   <label>Cena (volitelně)<input name="c" placeholder="např. 4 500 Kč"></label>
   <label>Co z intervalů se tím obnovilo</label>
   <div class="cks" id="ck"></div>
-  <label>Doklad (volitelně): sken faktury v PDF nebo fotka<input type="file" name="file" accept="application/pdf,image/*"></label>
-  <p class="m">Bez přiloženého dokladu se záznam uloží jako „bez dokladu“.</p>
+  <label>Doklad (volitelně): PDF<input type="file" name="file" accept="application/pdf,.pdf"></label>
+  <p class="m">Bez přiloženého PDF se záznam uloží jako „bez dokladu“.</p>
   <button class="b" type="submit">Uložit záznam</button>
  </form>
+</section>
+
+<section id="cars" hidden>
+ <h2>Vozidla</h2>
+ <p class="m">Každé vozidlo má vlastní servisní historii. Nastavte úplný VIN; změny a mazání vyžadují jeho ruční zadání.</p>
+ <form id="carForm">
+  <h3 id="carFormTitle">Přidat vozidlo</h3>
+  <div class="grid">
+   <div><label>Název vozidla<input name="name" required placeholder="např. Rodinné auto"></label></div>
+   <div><label>Značka a model<input name="model" required placeholder="např. Citroën SpaceTourer"></label></div>
+   <div><label>Rok první registrace<input name="year" type="number" min="1900" max="2100"></label></div>
+   <div><label>VIN (17 znaků)<input name="vin" required minlength="17" maxlength="17" autocomplete="off"></label></div>
+  </div>
+  <button class="b" type="submit">Přidat vozidlo</button>
+ </form>
+ <div id="carList"></div>
 </section>
 
 <section id="bk" hidden>
@@ -105,6 +145,14 @@ label{display:block;font-size:.92rem;color:var(--mut);margin-top:10px}
  <label>Obnovit ze zálohy<input type="file" id="im" accept="application/json"></label>
 </section>
 </main>
+<dialog id="confirmDialog" class="dialog">
+ <form method="dialog" id="confirmForm">
+  <h2 id="confirmTitle">Potvrdit akci</h2><p id="confirmText"></p>
+  <label id="vinLabel">Pro potvrzení napište VIN ručně (vložení není povoleno)<input id="vinConfirm" autocomplete="off" required></label>
+  <p class="hint" id="vinHint"></p>
+  <div class="actions"><button class="l" value="cancel">Zrušit</button><button class="b" id="confirmButton" value="ok">Potvrdit</button></div>
+ </form>
+</dialog>
 
 <script>
 // ===== Nastavení intervalů (km / měsíce) – upravte podle potřeby =====
@@ -147,15 +195,15 @@ const SEED=[
 {d:'2024-12-05',k:167937,o:1,t:'Servis',h:'Rozvodový řemen + vodní pumpa, řemen příslušenství, olej 0W-30 (5,5 l) + filtr, chladicí směs 5 l, xenonová žárovka, přední destičky, přezutí. Faktura má v hlavičce VW Transporter, je to nepotvrzené (sedí lísteček „12/24 168000 km Zahnriemen“).',s:'KFZ Elger, Bautzen',i:['timing','belt','oil','cool'],u:1},
 {d:'2025-01-10',o:1,t:'Oprava',h:'Topení: výměna výměníku a servopohonu směšovací klapky, chladicí směs 5 l.',s:'KFZ Elger, Bautzen',i:['cool']},
 {d:'2025-03-06',k:173256,o:1,t:'Oprava',h:'Diagnostika, doplněno aditivum filtru pevných částic (Eolys). Zápis: hluk od strany rozvodů, majitelka opravu odmítla.',s:'Autohaus Hennersdorf',i:['eolys']},
-{d:'2025-03-13',o:1,t:'Díly',h:'Doklad jen o dílech: kompresor klimatizace a kondenzátor (539 €). Práce nedoložena.',s:'nezávislá dílna (díly FAMO)'},
+{d:'2025-03-13',o:1,t:'Díly',h:'Doklad jen o dílech: kompresor klimatizace a kondenzátor (539 €). Práce nedoložena.',s:'nezávislá dílna (díly FAMO)',c:'539 €'},
 {d:'2025-07-14',o:1,t:'Díly',h:'Doklad jen o dílech: výměnné zadní třmeny ×2, tyčky stabilizátoru, uzemňovací pletenec, ABS kroužky, vodicí pouzdra, sady manžet ×2, olej Cleantec Mid SAPS + olejový filtr. Práce nedoložena.',s:'nezávislá dílna (díly FAMO)'},
 {d:'2025-07-24',k:182000,o:1,t:'Servis',h:'Diagnostika, výměna xenonové žárovky (D8S), dolito 0,3 l chladicí kapaliny. Nájezd na faktuře zaokrouhlen.',s:'Autohaus Hennersdorf'},
-{d:'2025-08-27',o:1,t:'Oprava',h:'Výměna čelního skla po kamenu (pojišťovna Generali, 1 295 €).',s:'Exakt AutoGlas Bautzen'},
+{d:'2025-08-27',o:1,t:'Oprava',h:'Výměna čelního skla po kamenu (pojišťovna Generali, 1 295 €).',s:'Exakt AutoGlas Bautzen',c:'1 295 €'},
 {d:'2026-02-13',k:196120,o:2,t:'Kontrola',h:'Čtení závad řídicí jednotky.',s:'KFZ Elger, Bautzen'},
 {d:'2026-02-13',o:2,t:'Oprava',h:'Demontáž a montáž vstřikovačů (25 AW), nové šrouby držáků, hadice úniku paliva. Faktura má v hlavičce VW Transporter, je to nepotvrzené.',s:'KFZ Elger, Bautzen',u:1},
 {d:'2026-02-25',o:2,t:'Kontrola',h:'Načtení kódů vstřikovačů, přečtení a smazání paměti závad.',s:'MotorenService Bieberstein'},
 {d:'2026-03-01',o:2,t:'Oprava',h:'Zadní brzdy: 2 třmeny, 2 ložiska kol, kotouče + destičky, brzdová kapalina (v paušále práce).',s:'Fahrzeugtechnik Kloß',i:['brakef']},
-{d:'2026-04-24',o:2,t:'Díly',h:'Doklad jen o dílech: sada spojky s dvouhmotovým setrvačníkem (599 €). Práce nedoložena.',s:'nezávislá dílna (díly FAMO)'},
+{d:'2026-04-24',o:2,t:'Díly',h:'Doklad jen o dílech: sada spojky s dvouhmotovým setrvačníkem (599 €). Práce nedoložena.',s:'nezávislá dílna (díly FAMO)',c:'599 €'},
 {d:'2026-08-11',k:196807,o:2,t:'HU/AU',h:'TÜV: drobná vada, převodovka vlhká od oleje. Lehká koroze náprav a podlahy, přední kotouče sledovat, mlhovky příliš nízko. Další HU 08/2028.',s:'TÜV SÜD Bautzen',i:['hu']},
 {d:'2026-12-07',k:197517,o:3,t:'Servis',h:'Olej 5W-30 (Stellantis FPW9.55535/03, 6,6 l) + filtr, mezikontrola. Doporučeno: přední kotouče a destičky, lana ruční brzdy, levá manžeta poloosy. Kampaně: žádné otevřené (telefonicky).',s:'Federal Cars Liberec',i:['oil']},
 {d:'2026-12-12',o:3,t:'Oprava',h:'Monitor mrtvého úhlu obnoven odpojením baterie (restart řídicí jednotky). Datum přibližné.',s:'vlastní'}
@@ -282,6 +330,225 @@ $('#im').onchange=async e=>{
 };
 
 defs();render();show('iv');
+</script>
+<script>
+const STORE='sk2', VEHICLE_KEY='sk2-current';
+const TXT={
+ cs:{oil:'Motorový olej + olejový filtr',fuel:'Palivový filtr',air:'Vzduchový filtr',cabin:'Kabinový (pylový/uhlíkový) filtr',brakef:'Brzdová kapalina',cool:'Chladicí kapalina (kontrola pH / výměna)',timing:'Rozvody + vodní pumpa',belt:'Řemen příslušenství',eolys:'Aditivum filtru pevných částic (kontrola hladiny)',fapchk:'Kontrola zanášení filtru pevných částic',hu:'Technická kontrola (HU / STK)',types:['Servis','Oprava','HU/AU','Kampaň','Díly','Kontrola','Jiné'],owners:['Autohaus Hennersdorf (dealer)','Majitel 1 – M. L.','Majitel 2 – M. L.','Já (současný majitel)'],status:{over:'Po termínu',soon:'Brzy',ok:'V pořádku',none:'Bez záznamu'},owner:'Majitel',entries:'záznamů',none:'Nic nenalezeno.',more:'Zobrazit více',less:'Zobrazit méně',edit:'Upravit',remove:'Smazat',open:'Otevřít doklad',attachment:'Doklad',locked:'Nelze smazat: záznam má připojený doklad.',confirm:'Pro potvrzení napište VIN ručně. Vložení není povoleno.',notSet:'Nejprve uložte úplný 17znakový VIN v části Vozidla.',distance:'zbývá',time:'zbývá',next:'Příště',last:'Naposledy',interval:'interval',renewed:'obnoveno',unconfirmed:'nepotvrzeno',noRecord:'V historii není žádný záznam.',addVehicle:'Přidat vozidlo',vehicle:'Vozidlo',type:'Typ',date:'Datum',mileage:'Nájezd v den servisu (km)',work:'Co se dělalo',shop:'Servis nebo mechanik',parts:'Vyměněné díly (značka, typ)',cost:'Cena (volitelně)',receipt:'Doklad (volitelně): PDF',save:'Uložit záznam',newRecord:'Nový servisní záznam',search:'Hledat (díl, servis, popis…)',allTypes:'Všechny typy',history:'Historie',intervals:'Intervaly',backup:'Záloha',cars:'Vozidla',language:'Jazyk',manage:'Spravovat vozidla',sortLabel:'Řadit intervaly podle',sortTime:'Nejdřív podle času',sortDistance:'Nejdřív podle vzdálenosti',historySort:'Řadit historii',timelineSort:'Časová osa — nejnovější',priceSort:'Cena — nejnižší',priceMissing:'Cena neuvedena',emptyKm:'nájezd neuveden'},
+ de:{oil:'Motoröl + Ölfilter',fuel:'Kraftstofffilter',air:'Luftfilter',cabin:'Innenraumfilter (Pollen-/Aktivkohlefilter)',brakef:'Bremsflüssigkeit',cool:'Kühlmittel (pH-Prüfung / Wechsel)',timing:'Zahnriemen + Wasserpumpe',belt:'Nebenaggregateriemen',eolys:'Partikelfilter-Additiv (Füllstand prüfen)',fapchk:'Partikelfilter auf Rußbeladung prüfen',hu:'Hauptuntersuchung (HU)',types:['Service','Reparatur','HU/AU','Aktion','Teile','Prüfung','Sonstiges'],owners:['Autohaus Hennersdorf (Händler)','Halter 1 – M. L.','Halter 2 – M. L.','Ich (aktueller Halter)'],status:{over:'Überfällig',soon:'Bald fällig',ok:'In Ordnung',none:'Kein Eintrag'},owner:'Halter',entries:'Einträge',none:'Keine Treffer.',more:'Mehr anzeigen',less:'Weniger anzeigen',edit:'Bearbeiten',remove:'Löschen',open:'Beleg öffnen',attachment:'Beleg',locked:'Löschen nicht möglich: Ein Beleg ist angehängt.',confirm:'Zur Bestätigung die FIN manuell eingeben. Einfügen ist nicht erlaubt.',notSet:'Bitte zuerst unter Fahrzeuge eine vollständige 17-stellige FIN speichern.',distance:'verbleibend',time:'verbleibend',next:'Als Nächstes',last:'Zuletzt',interval:'Intervall',renewed:'zurückgesetzt',unconfirmed:'nicht bestätigt',noRecord:'In der Historie gibt es noch keinen Eintrag.',addVehicle:'Fahrzeug hinzufügen',vehicle:'Fahrzeug',type:'Typ',date:'Datum',mileage:'Kilometerstand beim Service (km)',work:'Durchgeführte Arbeiten',shop:'Werkstatt oder Mechaniker',parts:'Ersetzte Teile (Marke, Typ)',cost:'Kosten (optional)',receipt:'Beleg (optional): PDF',save:'Eintrag speichern',newRecord:'Neuer Serviceeintrag',search:'Suchen (Teil, Werkstatt, Beschreibung …)',allTypes:'Alle Typen',history:'Historie',intervals:'Intervalle',backup:'Sicherung',cars:'Fahrzeuge',language:'Sprache',manage:'Fahrzeuge verwalten',sortLabel:'Intervalle sortieren nach',sortTime:'Zuerst nach Zeit',sortDistance:'Zuerst nach Strecke',historySort:'Historie sortieren',timelineSort:'Chronologisch — neueste zuerst',priceSort:'Preis — niedrigster zuerst',priceMissing:'Kein Preis angegeben',emptyKm:'Kilometerstand nicht angegeben'}
+};
+const DE_SEED=[
+'Vorbereitung des Neuwagens, elektronisches Prüfprotokoll; Batterietest in Ordnung.',
+'Erstzulassung. Angebot und Rechnung weisen „Mietwagen“ aus; die erste Abgasuntersuchung erfolgte mit dem Kennzeichen des Händlers. Das Fahrzeug wurde daher wahrscheinlich vor dem Verkauf als Mietwagen genutzt.',
+'Abgasuntersuchung vor der Übergabe ohne Beanstandungen. Am selben Tag Verkauf an Halter 1 (Rechnung 35.350 €, Rechnungsangabe: 3.942 km).',
+'Ersatzfahrzeug Berlingo während der Reparatur von 04–05/2018; die Reparatur selbst ist nicht belegt.',
+'Service: Öl 0W-30 (6 l) und Filter, Luft-, Kraftstoff- und Innenraumfilter, Bremsflüssigkeit. Bremsbeläge: vorn 40 %, hinten 50 %.',
+'Aktionen GNP (Traggelenk Vorderachse, 02/2019), HAQ (Kraftstoffleitung, 12/2019), GVK (Bremsleitung, 12/2019). Laut telefonischer Auskunft von Federal Cars (12/2026) keine offenen Aktionen; Durchführung nicht belegt.',
+'Service: Öl und Filter, Luft-, Kraftstoff- und Aktivkohlefilter, Korrosionsprüfung, Ultraschall-Marderabwehr. Vordere Bremsen voraussichtlich bis ca. 61.000 km.',
+'HU (GTÜ) ohne Beanstandungen und Abgasuntersuchung. Bremswerte: vorn 412/399, hinten 268/266 daN.',
+'Service: Öl und Filter, Luft-, Kraftstoff- und Innenraumfilter, Prüfung des Partikelfilter-Additivs. Hintere Bremsen noch etwa 10.000–15.000 km.',
+'Windschutzscheibe ersetzt (Versicherungsfall). Kamera und Sensor ausgebaut; Kalibrierung nicht belegt.',
+'Diagnose, AdBlue-Tank ersetzt und System drucklos gemacht. Teile nicht berechnet (wahrscheinlich Garantie oder Kulanz).',
+'HU/AU (GTÜ), geringer Mangel: linke Kennzeichenbeleuchtung ohne Funktion; Leuchtmittel ersetzt.',
+'HU/AU (GTÜ), geringe Mängel: äußere Achsmanschette der linken vorderen Antriebswelle eingerissen, Motor ölfeucht.',
+'Zahnriemen und Wasserpumpe, Nebenaggregateriemen, Öl 0W-30 (5,5 l) und Filter, 5 l Kühlmittel, Xenonlampe, vordere Bremsbeläge, Räderwechsel. Auf der Rechnung steht VW Transporter; Zuordnung nicht bestätigt (Notiz „12/24 168000 km Zahnriemen“ passt).',
+'Heizung: Wärmetauscher und Stellmotor der Mischklappe ersetzt, 5 l Kühlmittel.',
+'Diagnose, Partikelfilter-Additiv (Eolys) nachgefüllt. Vermerk: Geräusch von der Zahnriemenseite; die Halterin lehnte die Reparatur ab.',
+'Nur Teilebeleg: Klimakompressor und Kondensator (539 €). Arbeitsleistung nicht belegt.',
+'Nur Teilebeleg: 2 Austausch-Bremssättel hinten, Koppelstangen, Masseband, ABS-Ringe, 2 Manschettensätze, Führungsbuchsen, Cleantec-Mid-SAPS-Öl und Ölfilter. Arbeitsleistung nicht belegt.',
+'Diagnose, Xenonlampe (D8S) ersetzt, 0,3 l Kühlmittel nachgefüllt. Kilometerstand auf der Rechnung gerundet.',
+'Windschutzscheibe nach Steinschlag ersetzt (Versicherung Generali, 1.295 €).',
+'Fehlerspeicher des Steuergeräts ausgelesen.',
+'Ein- und Ausbau der Einspritzdüsen (25 AW), neue Befestigungsschrauben und Kraftstoffrücklaufleitung. Auf der Rechnung steht VW Transporter; Zuordnung nicht bestätigt.',
+'Einspritzdüsen-Codes ausgelesen, Fehlerspeicher ausgelesen und gelöscht.',
+'Hinterradbremsen: 2 Bremssättel, 2 Radlager, Bremsscheiben und -beläge, Bremsflüssigkeit (im Arbeits-Pauschalpreis enthalten).',
+'Nur Teilebeleg: Kupplungssatz mit Zweimassenschwungrad (599 €). Arbeitsleistung nicht belegt.',
+'TÜV: geringer Mangel, Getriebe ölfeucht. Leichte Korrosion an Achsen und Unterboden, vordere Bremsscheiben beobachten, Nebelscheinwerfer zu tief eingestellt. Nächste HU 08/2028.',
+'Öl 5W-30 (Stellantis FPW9.55535/03, 6,6 l) und Filter, Zwischenkontrolle. Empfohlen: vordere Bremsscheiben und -beläge, Handbremsseile, linke Antriebswellenmanschette. Keine offenen Aktionen (telefonisch bestätigt).',
+'Totwinkelassistent durch Abklemmen der Batterie (Neustart des Steuergeräts) wiederhergestellt. Datum ungefähr.'
+];
+const DE_BY_ID=Object.fromEntries(DE_SEED.map((h,i)=>['s'+i,h]));
+const T=()=>TXT[language], esc2=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateText=d=>d?new Date(d+'T00:00').toLocaleDateString(language==='de'?'de-DE':'cs-CZ'):'';
+const fmtKm=n=>new Intl.NumberFormat(language==='de'?'de-DE':'cs-CZ').format(n)+' km';
+let language=localStorage.getItem('sk2-language')==='de'?'de':'cs', cars=[], activeCar='', editRecord='', editLanguage='', editCar='';
+try{
+ const stored=JSON.parse(localStorage.getItem(STORE)||'null');
+ if(stored&&Array.isArray(stored.cars)){cars=stored.cars;activeCar=stored.active||''}
+ else {
+  const legacy=JSON.parse(localStorage.getItem('sk1')||'[]');
+  cars=[{id:'car-default',name:'Citroën SpaceTourer',model:'Citroën SpaceTourer 2.0 BlueHDi 150, manuální',year:'2017',vin:'VF7VEAHX',records:[...SEED.map((r,i)=>({...r,id:'s'+i})),...legacy.map(r=>({...r,car:'car-default'}))]}];
+ }
+}catch(e){cars=[]}
+if(!cars.length)cars=[{id:'car-default',name:'Citroën SpaceTourer',model:'Citroën SpaceTourer 2.0 BlueHDi 150',year:'2017',vin:'VF7VEAHX',records:SEED.map((r,i)=>({...r,id:'s'+i}))}];
+activeCar=cars.some(c=>c.id===activeCar)?activeCar:(localStorage.getItem(VEHICLE_KEY)||cars[0].id);
+if(!cars.some(c=>c.id===activeCar))activeCar=cars[0].id;
+const car=()=>cars.find(c=>c.id===activeCar), records=()=>car().records||[];
+const saveAll=()=>{try{localStorage.setItem(STORE,JSON.stringify({cars,active:activeCar}));localStorage.setItem(VEHICLE_KEY,activeCar)}catch(e){alert('Uložení se nezdařilo. Zkontrolujte dostupné úložiště prohlížeče.')}};
+let fileDB;
+const dbReady=()=>fileDB?Promise.resolve(fileDB):new Promise((resolve,reject)=>{const req=indexedDB.open('sk1',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('f'))req.result.createObjectStore('f')};req.onsuccess=()=>{fileDB=req.result;resolve(fileDB)};req.onerror=()=>reject(req.error)});
+const fileTx=async(mode,fn)=>{const db=await dbReady();return new Promise((resolve,reject)=>{const tr=db.transaction('f',mode),req=fn(tr.objectStore('f'));tr.oncomplete=()=>resolve(req?.result);tr.onerror=()=>reject(tr.error);tr.onabort=()=>reject(tr.error)})};
+function translateSeed(r){return language==='de'?(r.de!==undefined?(r.de||r.h):(DE_BY_ID[r.id]||r.h)):r.h}
+const hasPdf=r=>!!r.a&&(r.aType==='application/pdf'||/\.pdf$/i.test(r.a));
+function typeName(type){const i=TXT.cs.types.indexOf(type);return i<0?type:T().types[i]}
+function vehicleSummary(){const c=car();$('#vehicleInfo').textContent=`${c.model||c.name}${c.year?' · '+(language==='de'?'Erstzulassung ':'první registrace ')+c.year:''} · VIN ${c.vin.length===17?c.vin:c.vin+'…'}`}
+function setLanguage(){
+ const de=language==='de', t=T();document.documentElement.lang=language;document.title=de?'Serviceheft – '+car().name:'Servisní knížka – '+car().name;
+ const texts={h1:de?'Serviceheft':'Servisní knížka',vehicle: t.vehicle,manage:t.manage,tab0:t.intervals,tab1:t.history,tab2:t.newRecord,tab3:t.backup,tab4:t.cars};
+ document.querySelector('h1').textContent=texts.h1;$('#manageCars').textContent=t.manage;
+ document.querySelectorAll('nav button').forEach((b,i)=>b.textContent=[t.intervals,t.history,t.newRecord,t.backup,t.cars][i]||b.textContent);
+ $('#carPick').setAttribute('aria-label',t.vehicle);$('#language').setAttribute('aria-label',t.language);
+ $('#q').placeholder=t.search;$('#q').setAttribute('aria-label',de?'Suchen':'Hledat');
+ $('#intervalControls label').textContent=t.sortLabel;$('#order').innerHTML=`<option value="time">${t.sortTime}</option><option value="distance">${t.sortDistance}</option>`;
+ const historyOrder=$('#historyOrder').value||'date';$('#historyOrder').innerHTML=`<option value="date">${t.timelineSort}</option><option value="price">${t.priceSort}</option>`;$('#historyOrder').value=historyOrder;$('#historyOrder').setAttribute('aria-label',t.historySort);
+ $('#tf').innerHTML=`<option value="">${t.allTypes}</option>`+T().types.map((x,i)=>`<option value="${esc2(TXT.cs.types[i])}">${x}</option>`).join('');
+ document.querySelector('#ad h2').textContent=editRecord?(de?'Serviceeintrag bearbeiten':'Upravit servisní záznam'):t.newRecord;$('#carFormTitle').textContent=editCar?(de?'Fahrzeug bearbeiten':'Upravit vozidlo'):t.addVehicle;
+ document.querySelector('#cars h2').textContent=t.cars;
+ $('#carForm button[type=submit]').textContent=editCar?(de?'Änderungen speichern':'Uložit změny'):t.addVehicle;
+ const fieldLabels={d:t.date,k:t.mileage,o:t.owner,t:t.type,h:t.work,s:t.shop,p:t.parts,c:t.cost,file:t.receipt};
+ Object.entries(fieldLabels).forEach(([name,text])=>{const el=formControl(name),label=el?.closest('label'),node=label&&[...label.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(node)node.textContent=text+' '});
+ const typeSelect=formControl('t');if(typeSelect)[...typeSelect.options].forEach((o,i)=>{o.textContent=T().types[i]||o.textContent});
+ const ownerSelect=formControl('o');if(ownerSelect)[...ownerSelect.options].forEach((o,i)=>{o.textContent=T().owners[i]||o.textContent});
+ $('#f button[type=submit]').textContent=editRecord?(de?'Änderungen speichern':'Uložit změny'):t.save;
+ document.querySelectorAll('#ck label').forEach(l=>{const input=l.querySelector('input');if(input)l.lastChild.textContent=T()[input.value]||IV[input.value]?.n||input.value});
+ $('#carPick').innerHTML=cars.map(c=>`<option value="${esc2(c.id)}">${esc2(c.name)}</option>`).join('');$('#carPick').value=activeCar;
+ vehicleSummary();renderAll();
+}
+function remaining(){
+ const rs=records().slice().sort((a,b)=>a.d.localeCompare(b.d)), today=new Date(), nowIso=new Date().toISOString().slice(0,10);
+ let lastKm=null;for(const r of rs){if(r.d<=nowIso&&r.k!=null)lastKm=r.k}
+ const keys=Object.keys(IV);
+ return keys.map(k=>{
+  const v=IV[k], r=[...rs].reverse().find(x=>(x.i||[]).includes(k));
+  if(!r)return {k,v,status:'none',timeLeft:null,distLeft:null};
+  const km=r.k??lastKm, nextKm=v.km&&km!=null?km+v.km:null, nextDate=v.m?new Date(r.d+'T00:00'):null;
+  if(nextDate)nextDate.setMonth(nextDate.getMonth()+v.m);
+  const distLeft=nextKm!=null&&lastKm!=null?nextKm-lastKm:null, timeLeft=nextDate?Math.ceil((nextDate-today)/86400000):null;
+  const overdue=(distLeft!=null&&distLeft<0)||(timeLeft!=null&&timeLeft<0), soon=(distLeft!=null&&distLeft<3000)||(timeLeft!=null&&timeLeft<60);
+  return{k,v,r,nextKm,nextDate,distLeft,timeLeft,status:overdue?'over':soon?'soon':'ok'};
+ }).sort((a,b)=>{
+  const field=$('#order')?.value==='distance'?'distLeft':'timeLeft', av=a[field],bv=b[field];
+  if(av==null)return bv==null?0:1;if(bv==null)return -1;return av-bv;
+ });
+}
+function renderIntervals(){
+ const t=T(), today=new Date().toISOString().slice(0,10), kmRecords=records().filter(r=>r.k!=null&&r.d<=today).sort((a,b)=>b.d.localeCompare(a.d)), cur=kmRecords[0];
+ $('#km').textContent=cur?fmtKm(cur.k):'—';$('#kmd').textContent=cur?(language==='de'?'laut Eintrag vom ':'dle posledního záznamu z ')+dateText(cur.d)+' · '+(language==='de'?'heute ':'dnes ')+dateText(today):'';
+ $('#iv').innerHTML=remaining().map(x=>{
+  const name=t[x.k]||x.v.n, status=t.status[x.status];
+  if(x.status==='none')return`<div class="iv none"><div class="top"><b>${esc2(name)}</b><span class="chip">${status}</span></div><p class="m">${t.noRecord}</p></div>`;
+  const time=x.timeLeft==null?'':(x.timeLeft<0?(language==='de'?'überfällig um ':'po termínu o '):t.time+' ')+(Math.abs(x.timeLeft)>90?Math.round(Math.abs(x.timeLeft)/30.44)+(language==='de'?' Mon.':' měs.') :Math.abs(x.timeLeft)+(language==='de'?' Tage':' dní'));
+  const dist=x.distLeft==null?'':(x.distLeft<0?(language==='de'?'überfällig um ':'po termínu o '):t.distance+' ')+fmtKm(Math.abs(x.distLeft));
+  return`<div class="iv ${x.status}"><div class="top"><b>${esc2(name)}</b><span class="chip">${status}</span></div><div class="bar"><i style="width:${Math.min(100,Math.max(0,Math.round((1-Math.max(x.timeLeft??0,0)/(x.v.m?x.v.m*30.44:1))*100)))}%"></i></div><div>${[time,dist].filter(Boolean).join(' · ')}</div><div class="m">${t.next}: ${[x.nextKm!=null?fmtKm(x.nextKm):'',x.nextDate?dateText(x.nextDate.toISOString().slice(0,10)):''].filter(Boolean).join(language==='de'?' oder ':' nebo ')} · ${t.interval}: ${[x.v.km?fmtKm(x.v.km):'',x.v.m?x.v.m+(language==='de'?' Mon.':' měs.'):''].filter(Boolean).join(' / ')}</div><div class="m">${t.last}: ${dateText(x.r.d)}${x.r.k!=null?', '+fmtKm(x.r.k):''}</div></div>`;
+ }).join('');
+}
+function renderHistory(){
+ const q=$('#q').value.toLocaleLowerCase(), type=$('#tf').value, rs=records().filter(r=>(!type||r.t===type)&&JSON.stringify(r).toLocaleLowerCase().includes(q));
+ const entry=r=>{
+  const hasAttachment=!!r.a, pdfAttached=hasPdf(r);
+  return`<article class="rc ${r.u?'u':''}" data-id="${esc2(r.id)}">
+  <div class="cardtop"><div><div class="rh"><b>${dateText(r.d)}</b><span>${r.k!=null?fmtKm(r.k):T().emptyKm}</span><i class="tag">${esc2(typeName(r.t))}</i>${$('#historyOrder').value==='price'?`<i class="tag">${esc2(T().owners[r.o]||'')}</i>`:''}<i class="tag">${language==='de'?'Preis':'Cena'}: ${r.c?esc2(r.c):T().priceMissing}</i>${r.u?`<i class="tag w">${T().unconfirmed}</i>`:''}${hasAttachment?`<i class="tag">${pdfAttached?'PDF':T().attachment}</i>`:''}</div><p>${esc2(translateSeed(r))}</p></div><button class="l toggleMore">${T().more}</button></div>
+  <div class="more" hidden>${r.s?`<p class="m">${esc2(r.s)}</p>`:''}${r.p?`<p class="m">${esc2(language==='de'?'Teile: ':'Díly: ')}${esc2(r.p)}</p>`:''}${(r.i||[]).length?`<p class="m">${T().renewed}: ${(r.i||[]).map(k=>esc2(T()[k]||IV[k]?.n||k)).join(', ')}</p>`:''}
+  ${hasAttachment?`<p><button class="l openFile">${T().open}: ${esc2(r.a)}</button></p>`:''}
+  <div class="actions"><button class="l editEntry">${T().edit}</button>${pdfAttached?`<span class="hint">${T().locked}</span>`:`<button class="l danger deleteEntry">${T().remove}</button>`}</div></div></article>`;
+ };
+ if($('#historyOrder').value==='price'){
+  const sorted=rs.slice().sort((a,b)=>{const ap=priceAmount(a.c),bp=priceAmount(b.c);if(ap===null)return bp===null?b.d.localeCompare(a.d):1;if(bp===null)return-1;return ap-bp||b.d.localeCompare(a.d)});
+  $('#hl').innerHTML=sorted.map(entry).join('')||`<p class="m">${T().none}</p>`;
+ }else{
+  const groups=TXT.cs.owners.map((owner,i)=>({owner:T().owners[i],rows:rs.filter(r=>r.o===i).sort((a,b)=>b.d.localeCompare(a.d))})).reverse().filter(g=>g.rows.length);
+  $('#hl').innerHTML=groups.map(g=>`<div class="own"><h3>${esc2(g.owner)}</h3><span>${g.rows.length} ${T().entries}</span></div>`+g.rows.map(entry).join('')).join('')||`<p class="m">${T().none}</p>`;
+ }
+}
+function priceAmount(value){
+ const raw=String(value??'').replace(/\s/g,'').replace(/[^\d,.-]/g,'');if(!raw)return null;
+ const decimalAt=Math.max(raw.lastIndexOf(','),raw.lastIndexOf('.')),hasDecimals=decimalAt>=0&&/^[.,]\d{1,2}$/.test(raw.slice(decimalAt));
+ const normalized=hasDecimals?raw.slice(0,decimalAt).replace(/[.,]/g,'')+'.'+raw.slice(decimalAt+1):raw.replace(/[.,]/g,'');
+ const amount=Number(normalized);return Number.isFinite(amount)?amount:null;
+}
+function renderCars(){
+ $('#carList').innerHTML=cars.map(c=>`<article class="rc"><div class="rh"><b>${esc2(c.name)}</b><span>${esc2(c.model||'')}</span></div><p class="m">VIN: ${esc2(c.vin.length===17?c.vin:c.vin+'…')} · ${c.records.length} ${T().entries}</p><div class="actions"><button class="l selectCar" data-id="${esc2(c.id)}">${language==='de'?'Auswählen':'Vybrat'}</button><button class="l editCar" data-id="${esc2(c.id)}">${T().edit}</button>${cars.length>1?`<button class="l danger deleteCar" data-id="${esc2(c.id)}">${T().remove}</button>`:''}</div></article>`).join('');
+}
+function renderAll(){renderIntervals();renderHistory();renderCars()}
+function formControl(name){return document.getElementById('f').elements.namedItem(name)}
+const showSection=id=>{document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);$('#intervalControls').hidden=id!=='iv';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id))};
+async function askVin(action,c=car()){
+ if(c.vin.length!==17){alert(T().notSet);showSection('cars');return false}
+ const d=$('#confirmDialog'),input=$('#vinConfirm');$('#confirmTitle').textContent=language==='de'?'Aktion bestätigen':'Potvrdit akci';$('#confirmText').textContent=action;$('#vinHint').textContent=T().confirm;$('#vinLabel').firstChild.textContent=language==='de'?'FIN manuell eingeben (Einfügen nicht erlaubt) ':'Zadejte VIN ručně (vložení není povoleno) ';input.value='';d.showModal();input.focus();
+ return new Promise(resolve=>{const done=e=>{e.preventDefault();if(e.submitter?.value!=='ok'){d.close();cleanup();resolve(false);return}if(input.value!==c.vin){alert(language==='de'?'Die FIN stimmt nicht überein.':'VIN nesouhlasí.');input.value='';input.focus();return}d.close();cleanup();resolve(true)},cancel=()=>{cleanup();resolve(false)},cleanup=()=>{d.removeEventListener('submit',done);d.removeEventListener('cancel',cancel)};d.addEventListener('submit',done);d.addEventListener('cancel',cancel)});
+}
+const confirmInput=$('#vinConfirm');confirmInput.addEventListener('paste',e=>e.preventDefault());confirmInput.addEventListener('drop',e=>e.preventDefault());confirmInput.addEventListener('contextmenu',e=>e.preventDefault());confirmInput.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['v','x'].includes(e.key.toLowerCase()))e.preventDefault()});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showSection(b.dataset.t));
+$('#carPick').onchange=()=>{activeCar=$('#carPick').value;saveAll();setLanguage()};
+$('#language').value=language;$('#language').onchange=()=>{language=$('#language').value;localStorage.setItem('sk2-language',language);setLanguage()};
+$('#manageCars').onclick=()=>showSection('cars');
+$('#q').oninput=renderHistory;$('#tf').onchange=renderHistory;$('#historyOrder').onchange=renderHistory;$('#order').onchange=renderIntervals;
+$('#hl').onclick=async e=>{
+ const article=e.target.closest('article'), id=article?.dataset.id, r=records().find(x=>x.id===id);if(!r)return;
+ if(e.target.closest('.toggleMore')){const more=article.querySelector('.more'),open=more.hidden;more.hidden=!open;e.target.textContent=open?T().less:T().more;return}
+ if(e.target.closest('.openFile')){try{const file=await fileTx('readonly',s=>s.get(id));if(!file)throw Error('Missing attachment');const url=URL.createObjectURL(file.blob);window.open(url,'_blank','noopener');setTimeout(()=>URL.revokeObjectURL(url),60000)}catch(err){alert('Doklad se nepodařilo otevřít: '+err.message)}return}
+ if(e.target.closest('.deleteEntry')){
+  if(hasPdf(r)){alert(T().locked);return}
+  if(!await askVin(language==='de'?'Serviceeintrag löschen?':'Opravdu smazat tento servisní záznam?'))return;
+  if(r.a)try{await fileTx('readwrite',s=>s.delete(id))}catch(err){alert('Přílohu se nepodařilo odstranit: '+err.message);return}
+  car().records=records().filter(x=>x.id!==id);saveAll();renderAll();return
+ }
+ if(e.target.closest('.editEntry')){
+  if(!await askVin(language==='de'?'Serviceeintrag bearbeiten?':'Opravdu chcete upravit tento servisní záznam?'))return;
+  editRecord=id;editLanguage=language;const f=$('#f');f.d.value=r.d;f.k.value=r.k??'';f.o.value=r.o??0;f.t.value=r.t;f.h.value=translateSeed(r);f.s.value=r.s||'';f.p.value=r.p||'';f.c.value=r.c||'';[...f.querySelectorAll('[name=i]')].forEach(ch=>ch.checked=(r.i||[]).includes(ch.value));showSection('ad');document.querySelector('#ad h2').textContent=language==='de'?'Serviceeintrag bearbeiten':'Servisní záznam upravit';$('#f button[type=submit]').textContent=language==='de'?'Änderungen speichern':'Uložit změny';return
+ }
+};
+const form=$('#f');
+form.onsubmit=async e=>{
+ e.preventDefault();const f=e.currentTarget,v=new FormData(f), old=editRecord?records().find(x=>x.id===editRecord):null;
+ const description=v.get('h').trim(), r={...(old||{}),id:old?.id||'u'+Date.now()+Math.random().toString(36).slice(2,7),d:v.get('d'),k:v.get('k')===''?null:+v.get('k'),o:+v.get('o'),t:v.get('t'),h:description,s:v.get('s').trim(),p:v.get('p').trim(),c:v.get('c').trim(),i:v.getAll('i')};
+ if(old&&editLanguage==='de'){r.h=old.h;r.de=description}else if(old&&description!==old.h){r.de=''}else if(!old&&language==='de')r.de=description;
+ const file=f.file.files[0];if(file){if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){alert('Přiložit lze pouze soubor PDF.');return}if(file.size>20e6){alert('Soubor je větší než 20 MB.');return}try{await fileTx('readwrite',s=>s.put({name:file.name,type:'application/pdf',blob:file},r.id));r.a=file.name;r.aType='application/pdf'}catch(err){alert('PDF se nepodařilo uložit: '+err.message);return}}
+ if(old){car().records=records().map(x=>x.id===old.id?r:x)}else car().records.push(r);
+ saveAll();editRecord='';editLanguage='';f.reset();f.file.value='';f.d.value=new Date().toISOString().slice(0,10);f.o.value=OW.length-1;const latest=records().filter(x=>x.k!=null).sort((a,b)=>b.d.localeCompare(a.d))[0];f.k.value=latest?.k??'';setLanguage();showSection('hi');
+};
+$('#qb').onclick=()=>{const k=+$('#qk').value;if(!Number.isFinite(k)||k<=0)return;car().records.push({id:'u'+Date.now()+Math.random().toString(36).slice(2,7),d:new Date().toISOString().slice(0,10),k,o:OW.length-1,t:'Jiné',h:'Údaj o nájezdu (tachometr)',s:'',i:[]});saveAll();$('#qk').value='';renderAll()};
+$('#carForm').onsubmit=async e=>{
+ e.preventDefault();const f=e.currentTarget,v=new FormData(f), vin=String(v.get('vin')).trim().toUpperCase();
+ if(!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)){alert('VIN/FIN musí mít 17 platných znaků.');return}
+ if(editCar){
+  const c=cars.find(x=>x.id===editCar);
+  if(c.vin.length===17&&!await askVin(language==='de'?'Fahrzeugdaten ändern?':'Opravdu upravit údaje vozidla?'))return;
+  c.name=String(v.get('name')).trim();c.model=String(v.get('model')).trim();c.year=String(v.get('year')||'');c.vin=vin;editCar='';
+ }else {const added={id:'car'+Date.now(),name:String(v.get('name')).trim(),model:String(v.get('model')).trim(),year:String(v.get('year')||''),vin,records:[]};cars.push(added);activeCar=added.id}
+ saveAll();f.reset();$('#carFormTitle').textContent=T().addVehicle;setLanguage();showSection('cars');
+};
+$('#carList').onclick=async e=>{
+ const b=e.target.closest('button');if(!b)return; const c=cars.find(x=>x.id===b.dataset.id);if(!c)return;
+ if(b.classList.contains('selectCar')){activeCar=c.id;saveAll();setLanguage();showSection('iv')}
+ if(b.classList.contains('editCar')){editCar=c.id;const f=$('#carForm'),el=n=>f.elements.namedItem(n);el('name').value=c.name;el('model').value=c.model;el('year').value=c.year;el('vin').value=c.vin;setLanguage();f.scrollIntoView({behavior:'smooth'})}
+ if(b.classList.contains('deleteCar')){
+  if(cars.length<2)return alert(language==='de'?'Mindestens ein Fahrzeug muss vorhanden sein.':'Musí zůstat alespoň jedno vozidlo.');
+  if(!await askVin(language==='de'?'Fahrzeug und gesamte Historie löschen?':'Opravdu smazat vozidlo i celou jeho historii?',c))return;
+  try{for(const r of c.records)if(r.a)await fileTx('readwrite',s=>s.delete(r.id))}catch(err){alert('Přílohy se nepodařilo odstranit: '+err.message);return}
+  cars=cars.filter(x=>x.id!==c.id);if(activeCar===c.id)activeCar=cars[0].id;saveAll();setLanguage();
+ }
+};
+// Vehicle creation/editing is handled by the same form; the initial partial VIN can be replaced to enable confirmations.
+$('#ex').onclick=async()=>{
+ try{const files={};for(const c of cars)for(const r of c.records)if(r.a){const x=await fileTx('readonly',s=>s.get(r.id));if(x)files[r.id]={name:x.name,type:x.type,data:await new Promise((ok,ko)=>{const rd=new FileReader();rd.onload=()=>ok(rd.result);rd.onerror=()=>ko(rd.error);rd.readAsDataURL(x.blob)})}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:2,cars,active:activeCar,files})],{type:'application/json'}));a.download='servisni-knizka-zaloha-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)
+ }catch(err){alert('Zálohu se nepodařilo vytvořit: '+err.message)}
+};
+$('#im').onchange=async e=>{
+ try{const j=JSON.parse(await e.target.files[0].text());if(!Array.isArray(j.cars)&&!(j.v===1&&Array.isArray(j.records)))throw Error('Neplatná záloha');if(!confirm(language==='de'?'Fahrzeugdaten durch Sicherung ersetzen?':'Nahradit všechna vozidla a záznamy daty ze zálohy?'))return;
+  if(j.v===2){cars=j.cars;activeCar=cars.some(c=>c.id===j.active)?j.active:cars[0]?.id}
+  else {car().records=[...SEED.map((r,i)=>({...r,id:'s'+i})),...j.records];activeCar=car().id}
+  for(const[id,f]of Object.entries(j.files||{})){const blob=await(await fetch(f.data)).blob();await fileTx('readwrite',s=>s.put({name:f.name,type:f.type,blob},id));const r=cars.flatMap(c=>c.records).find(x=>x.id===id);if(r&&f.type==='application/pdf')r.aType='application/pdf'}
+  if(!cars.length)throw Error('Záloha neobsahuje žádné vozidlo.');saveAll();setLanguage();showSection('hi')
+ }catch(err){alert('Zálohu se nepodařilo obnovit: '+err.message)}finally{e.target.value=''}
+};
+// Initialize form controls and migrate any prior single-vehicle data.
+formControl('t').innerHTML=TXT.cs.types.map((t,i)=>`<option value="${esc2(t)}">${esc2(T().types[i])}</option>`).join('');
+formControl('o').innerHTML=OW.map((o,i)=>`<option value="${i}">${esc2(T().owners[i])}</option>`).join('');
+$('#ck').innerHTML=Object.entries(IV).map(([k,v])=>`<label><input type="checkbox" name="i" value="${k}">${esc2(T()[k]||v.n)}</label>`).join('');
+form.d.value=new Date().toISOString().slice(0,10);form.o.value=OW.length-1;const currentKm=records().filter(r=>r.k!=null).sort((a,b)=>b.d.localeCompare(a.d))[0];form.k.value=currentKm?.k??'';
+saveAll();setLanguage();showSection('iv');
 </script>
 </body>
 </html>
