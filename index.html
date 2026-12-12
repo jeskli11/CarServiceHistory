@@ -56,6 +56,12 @@ label{display:block;font-size:.92rem;color:var(--mut);margin-top:10px}
 .carbar button{white-space:nowrap}
 .cardtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .cardtop p{margin:2px 0}
+.vehicle-photo{display:block;width:100%;max-height:240px;object-fit:cover;border-radius:6px;margin:0 0 10px}
+.active-car-feature{display:none;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0}
+.active-car-feature img{width:128px;height:80px;object-fit:cover;border-radius:5px}
+.active-car-feature p{margin:2px 0;color:var(--mut)}
+.quick-price{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.quick-price .grid{max-width:480px}
 .more{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
 .danger{color:var(--er)!important}
@@ -67,7 +73,46 @@ label{display:block;font-size:.92rem;color:var(--mut);margin-top:10px}
 .sort{display:flex;gap:10px;align-items:center;margin:10px 0}
 .sort label{margin:0;white-space:nowrap}
 @media(min-width:900px){main{padding-top:26px}.history-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.own{grid-column:1/-1}}
+@media(min-width:900px){.active-car-feature:not([hidden]){display:flex}}
 @media(max-width:600px){main{padding:10px 10px 32px}.ctl{grid-template-columns:1fr}.now{align-items:flex-start}.quick{width:100%}.quick input{min-width:0;flex:1}.carbar select{width:100%;flex-basis:100%}.top{align-items:flex-start}}
+/* Refreshed dashboard styling */
+:root{--bg:#f4f6fb;--card:#fff;--ink:#17243a;--mut:#66758b;--line:#e1e7f0;--ac:#365bd8;--ok:#23845b;--wa:#bb7300;--er:#c53a4d}
+body{background:radial-gradient(ellipse at 10% 0%,#e7edff 0,transparent 38%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1220px;padding-top:24px}
+header{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:0 12px 32px #26375a0c}
+h1,h2,h3{font-family:inherit;letter-spacing:-.025em}
+h1{font-size:clamp(1.65rem,3vw,2.25rem);font-weight:760}
+h2{font-size:1.35rem;font-weight:700}
+nav{border:0;gap:6px;margin:18px 0 12px;padding:5px;background:#e8edf6;border-radius:12px}
+nav button{border:0;border-radius:9px;padding:9px 14px;color:#53617a}
+nav button[aria-selected=true]{background:#fff;color:var(--ac);box-shadow:0 2px 6px #17243a12}
+button.b{background:var(--ac);color:#fff;border-radius:9px;padding:9px 15px;box-shadow:0 3px 8px #365bd82b}
+button.b:hover{filter:brightness(.94)}
+button.l{color:var(--ac);font-weight:600;text-decoration:none}
+button.l:hover{text-decoration:underline}
+input,select,textarea{border-radius:9px;border-color:#d6deea;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px #365bd81a;outline:0}
+.iv,.rc{border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0;box-shadow:0 3px 12px #25365a08}
+.rc{border-left-width:1px}
+.iv{border-left-width:4px}
+.own{border-color:var(--line);margin:18px 0 4px;padding-bottom:7px}
+.active-car-feature{border-radius:14px;box-shadow:0 3px 12px #25365a08}
+.sort{border-radius:12px;background:#fff;padding:10px 14px}
+.dialog{border-radius:16px;box-shadow:0 18px 60px #101c3780}
+.vehicle-photo{height:180px;background:#edf1f8}
+.actions{gap:10px 16px}
+.owner-card,.document-card,.github-settings,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0;box-shadow:0 3px 12px #25365a08}
+.owner-card summary{cursor:pointer;font-weight:700}
+.owner-card .grid{margin-top:12px}
+.status-pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--mut);font-size:.8rem}
+.car-placeholder{display:grid;place-items:center;width:100%;height:180px;border-radius:10px;margin-bottom:12px;background:linear-gradient(145deg,#edf2ff,#e7ebf3)}
+.car-placeholder img{width:78%;height:76%;object-fit:contain}
+.document-card{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.document-meta{min-width:min(100%,240px);flex:1}
+.quick-price{display:grid;grid-template-columns:repeat(2,minmax(120px,240px));gap:8px 12px}
+.quick-price .actions{grid-column:1/-1}
+@media(max-width:600px){main{padding:10px 10px 30px}header{padding:16px;border-radius:14px}.quick-price{grid-template-columns:1fr}}
+@media(prefers-color-scheme:dark){:root{--bg:#111827;--card:#192336;--ink:#e7edf7;--mut:#a8b4c8;--line:#2c3950;--ac:#8fa8ff}body{background:radial-gradient(ellipse at 10% 0%,#233152 0,transparent 38%),var(--bg)}nav{background:#1b273b}nav button[aria-selected=true]{background:#27344a;color:#a8baff}input,select,textarea{background:#121c2c;border-color:#35435b}.sort{background:var(--card)}.car-placeholder{background:linear-gradient(145deg,#26344e,#1e293c)}}
 </style>
 </head>
 <body>
@@ -78,7 +123,7 @@ label{display:block;font-size:.92rem;color:var(--mut);margin-top:10px}
  <div class="carbar">
   <label for="carPick" style="margin:0">Vozidlo</label><select id="carPick" aria-label="Vybrat vozidlo"></select>
   <button class="b" id="manageCars">Spravovat vozidla</button>
-  <label for="language" style="margin:0">Jazyk</label><select id="language" aria-label="Jazyk"><option value="cs">Česky</option><option value="de">Původní / Deutsch</option></select>
+  <label for="descriptionDisplay" style="margin:0">Zobrazení popisů</label><select id="descriptionDisplay" aria-label="Zobrazení popisů"><option value="cs">Česky</option><option value="original">Původní jazyk jednotlivých záznamů</option></select>
  </div>
  <div class="now">
   <div><b id="km"></b><small id="kmd"></small></div>
@@ -91,8 +136,11 @@ label{display:block;font-size:.92rem;color:var(--mut);margin-top:10px}
  <button role="tab" data-t="ad">Nový záznam</button>
  <button role="tab" data-t="bk">Záloha</button>
  <button role="tab" data-t="cars">Vozidla</button>
+ <button role="tab" data-t="docs">Dokumenty</button>
+ <button role="tab" data-t="reports">Report</button>
 </nav>
 
+<div id="activeCarFeature" class="active-car-feature" hidden></div>
 <div id="intervalControls" class="sort"><label for="order">Řadit intervaly podle</label><select id="order" aria-label="Řadit zbývající intervaly"><option value="time">Nejdřív podle času</option><option value="distance">Nejdřív podle vzdálenosti</option></select></div>
 <section id="iv"></section>
 
@@ -110,21 +158,27 @@ label{display:block;font-size:.92rem;color:var(--mut);margin-top:10px}
    <div><label>Majitel<select name="o"></select></label></div>
    <div><label>Typ<select name="t"></select></label></div>
   </div>
-  <label>Co se dělalo<input name="h" required placeholder="např. Výměna předních kotoučů a destiček"></label>
+  <label>Jazyk původního záznamu<select name="lang"><option value="cs">Čeština</option><option value="de">Němčina</option></select></label>
+  <label id="czechDescriptionLabel">Popis v češtině<textarea name="h" required rows="3" placeholder="např. Výměna předních kotoučů a destiček"></textarea></label>
+  <label id="germanDescriptionLabel" hidden>Původní popis v němčině<textarea name="de" rows="3"></textarea></label>
   <label>Servis nebo mechanik<input name="s" placeholder="např. rodinný známý, Federal Cars Liberec"></label>
   <label>Vyměněné díly (značka, typ)<textarea name="p" rows="3" placeholder="např. kotouče Bosch BD…, destičky Bosch…"></textarea></label>
-  <label>Cena (volitelně)<input name="c" placeholder="např. 4 500 Kč"></label>
+  <div class="grid">
+   <div><label>Cena (volitelně)<input name="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="např. 4 500"></label></div>
+   <div><label>Měna<select name="currency"></select></label></div>
+  </div>
+  <p class="m">Řazení přepočítá ceny do Kč denním referenčním kurzem ECB platným v den opravy (u nepracovních dnů poslední dostupný kurz). Pro ne-korunové měny je potřeba připojení k internetu.</p>
   <label>Co z intervalů se tím obnovilo</label>
   <div class="cks" id="ck"></div>
   <label>Doklad (volitelně): PDF<input type="file" name="file" accept="application/pdf,.pdf"></label>
-  <p class="m">Bez přiloženého PDF se záznam uloží jako „bez dokladu“.</p>
+  <p class="m">Nové PDF se před uložením zašifruje a uloží do GitHubu. Nejprve nastavte připojení v části Dokumenty; starší přílohy mohou být uložené pouze v tomto prohlížeči.</p>
   <button class="b" type="submit">Uložit záznam</button>
  </form>
 </section>
 
 <section id="cars" hidden>
  <h2>Vozidla</h2>
- <p class="m">Každé vozidlo má vlastní servisní historii. Nastavte úplný VIN; změny a mazání vyžadují jeho ruční zadání.</p>
+ <p class="m">Každé vozidlo má vlastní historii a údaje majitelů. Úprava vozidla a jeho trvalé smazání vyžadují úplný VIN zadaný ručně.</p>
  <form id="carForm">
   <h3 id="carFormTitle">Přidat vozidlo</h3>
   <div class="grid">
@@ -133,14 +187,52 @@ label{display:block;font-size:.92rem;color:var(--mut);margin-top:10px}
    <div><label>Rok první registrace<input name="year" type="number" min="1900" max="2100"></label></div>
    <div><label>VIN (17 znaků)<input name="vin" required minlength="17" maxlength="17" autocomplete="off"></label></div>
   </div>
+  <label>Fotografie vozidla (volitelně)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+  <p class="m">JPG, PNG nebo WebP, maximálně 10 MB. Nová fotografie nahradí stávající; při úpravě lze pole nechat prázdné.</p>
+  <button class="l danger" id="removeCarPhoto" type="button" hidden>Odebrat fotografii</button>
   <button class="b" type="submit">Přidat vozidlo</button>
  </form>
  <div id="carList"></div>
+ <h2>Archivovaná vozidla</h2>
+ <p class="m">Archivovaná vozidla jsou skrytá z běžného výběru. Můžete je kdykoli obnovit nebo trvale smazat.</p>
+ <div id="archivedList"></div>
+ <h2>Majitelé</h2>
+ <p class="m">Údaje o majitelích jsou soukromé a ukládají se pouze v tomto prohlížeči. Úprava je pro toto vozidlo.</p>
+ <div id="ownerList"></div>
+</section>
+
+<section id="docs" hidden>
+ <h2>Dokumenty vozidla</h2>
+ <p class="m">Trvalé doklady k vozidlu, například COC nebo Zulassungsbescheinigung. Soubory se šifrují v prohlížeči a ukládají do složky repozitáře.</p>
+ <div class="github-settings">
+  <h3>Šifrované úložiště GitHub</h3>
+  <p class="hint">Repozitář je veřejný. Nahrávají se pouze zašifrovaná data bez názvu dokumentu a osobních údajů v cestě; k odemčení je potřeba šifrovací heslo. Použijte fine-grained token omezený na tento repozitář a oprávnění Contents: Read and write. Token ani heslo se neukládají. Smazání vytvoří nový commit; starší zašifrované verze zůstávají v historii GitHubu.</p>
+  <div class="grid"><label>GitHub fine-grained token<input id="githubToken" type="password" autocomplete="off" spellcheck="false"></label><label>Šifrovací heslo (alespoň 12 znaků)<input id="documentPassphrase" type="password" autocomplete="off"></label></div>
+  <p><button class="b" id="connectGithub" type="button">Ověřit připojení</button> <span id="githubStatus" class="hint"></span></p>
+ </div>
+ <form id="documentForm" class="panel">
+  <h3>Nahrát doklad</h3>
+  <div class="grid"><label>Typ dokumentu<select name="kind"><option value="coc">COC</option><option value="registration">Zulassungsbescheinigung / osvědčení o registraci</option><option value="other">Jiný doklad vozidla</option></select></label><label>Název pro zobrazení<input name="title" required maxlength="100" placeholder="např. COC – první registrace"></label></div>
+  <label>Soubor (PDF nebo sken JPG, PNG, WebP)<input name="file" type="file" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp" required></label>
+  <button class="b" type="submit">Šifrovat a uložit do GitHubu</button>
+ </form>
+ <div id="documentList"></div>
+</section>
+
+<section id="reports" hidden>
+ <h2>Report vozidla</h2>
+ <p class="m">Nahrajte report od CarVertical nebo podobné služby. Reporty se šifrují v prohlížeči před uložením do repozitáře.</p>
+ <form id="reportForm" class="panel">
+  <div class="grid"><label>Název reportu<input name="title" required maxlength="100" placeholder="např. CarVertical – 12/2026"></label><label>Poskytovatel<input name="provider" maxlength="80" placeholder="CarVertical"></label></div>
+  <label>Soubor reportu (PDF)<input name="file" type="file" accept="application/pdf,.pdf" required></label>
+  <button class="b" type="submit">Šifrovat a uložit do GitHubu</button>
+ </form>
+ <div id="reportList"></div>
 </section>
 
 <section id="bk" hidden>
  <h2>Záloha a přenos dat</h2>
- <p>Záznamy, které přidáte, a jejich přílohy se ukládají <b>jen v tomto prohlížeči</b> (ne do repozitáře). Zálohujte je a přes soubor je přeneste na další zařízení.</p>
+ <p>Záznamy, údaje majitelů a fotografie se ukládají v tomto prohlížeči. Nové PDF přílohy, doklady a reporty se šifrují a ukládají do GitHubu. Starší PDF zůstávají lokální; pravidelně zálohujte data prohlížeče.</p>
  <p><button class="b" id="ex">Stáhnout zálohu (JSON s přílohami)</button></p>
  <label>Obnovit ze zálohy<input type="file" id="im" accept="application/json"></label>
 </section>
@@ -195,15 +287,15 @@ const SEED=[
 {d:'2024-12-05',k:167937,o:1,t:'Servis',h:'Rozvodový řemen + vodní pumpa, řemen příslušenství, olej 0W-30 (5,5 l) + filtr, chladicí směs 5 l, xenonová žárovka, přední destičky, přezutí. Faktura má v hlavičce VW Transporter, je to nepotvrzené (sedí lísteček „12/24 168000 km Zahnriemen“).',s:'KFZ Elger, Bautzen',i:['timing','belt','oil','cool'],u:1},
 {d:'2025-01-10',o:1,t:'Oprava',h:'Topení: výměna výměníku a servopohonu směšovací klapky, chladicí směs 5 l.',s:'KFZ Elger, Bautzen',i:['cool']},
 {d:'2025-03-06',k:173256,o:1,t:'Oprava',h:'Diagnostika, doplněno aditivum filtru pevných částic (Eolys). Zápis: hluk od strany rozvodů, majitelka opravu odmítla.',s:'Autohaus Hennersdorf',i:['eolys']},
-{d:'2025-03-13',o:1,t:'Díly',h:'Doklad jen o dílech: kompresor klimatizace a kondenzátor (539 €). Práce nedoložena.',s:'nezávislá dílna (díly FAMO)',c:'539 €'},
+{d:'2025-03-13',o:1,t:'Díly',h:'Doklad jen o dílech: kompresor klimatizace a kondenzátor (539 €). Práce nedoložena.',s:'nezávislá dílna (díly FAMO)',amount:539,currency:'EUR'},
 {d:'2025-07-14',o:1,t:'Díly',h:'Doklad jen o dílech: výměnné zadní třmeny ×2, tyčky stabilizátoru, uzemňovací pletenec, ABS kroužky, vodicí pouzdra, sady manžet ×2, olej Cleantec Mid SAPS + olejový filtr. Práce nedoložena.',s:'nezávislá dílna (díly FAMO)'},
 {d:'2025-07-24',k:182000,o:1,t:'Servis',h:'Diagnostika, výměna xenonové žárovky (D8S), dolito 0,3 l chladicí kapaliny. Nájezd na faktuře zaokrouhlen.',s:'Autohaus Hennersdorf'},
-{d:'2025-08-27',o:1,t:'Oprava',h:'Výměna čelního skla po kamenu (pojišťovna Generali, 1 295 €).',s:'Exakt AutoGlas Bautzen',c:'1 295 €'},
+{d:'2025-08-27',o:1,t:'Oprava',h:'Výměna čelního skla po kamenu (pojišťovna Generali, 1 295 €).',s:'Exakt AutoGlas Bautzen',amount:1295,currency:'EUR'},
 {d:'2026-02-13',k:196120,o:2,t:'Kontrola',h:'Čtení závad řídicí jednotky.',s:'KFZ Elger, Bautzen'},
 {d:'2026-02-13',o:2,t:'Oprava',h:'Demontáž a montáž vstřikovačů (25 AW), nové šrouby držáků, hadice úniku paliva. Faktura má v hlavičce VW Transporter, je to nepotvrzené.',s:'KFZ Elger, Bautzen',u:1},
 {d:'2026-02-25',o:2,t:'Kontrola',h:'Načtení kódů vstřikovačů, přečtení a smazání paměti závad.',s:'MotorenService Bieberstein'},
 {d:'2026-03-01',o:2,t:'Oprava',h:'Zadní brzdy: 2 třmeny, 2 ložiska kol, kotouče + destičky, brzdová kapalina (v paušále práce).',s:'Fahrzeugtechnik Kloß',i:['brakef']},
-{d:'2026-04-24',o:2,t:'Díly',h:'Doklad jen o dílech: sada spojky s dvouhmotovým setrvačníkem (599 €). Práce nedoložena.',s:'nezávislá dílna (díly FAMO)',c:'599 €'},
+{d:'2026-04-24',o:2,t:'Díly',h:'Doklad jen o dílech: sada spojky s dvouhmotovým setrvačníkem (599 €). Práce nedoložena.',s:'nezávislá dílna (díly FAMO)',amount:599,currency:'EUR'},
 {d:'2026-08-11',k:196807,o:2,t:'HU/AU',h:'TÜV: drobná vada, převodovka vlhká od oleje. Lehká koroze náprav a podlahy, přední kotouče sledovat, mlhovky příliš nízko. Další HU 08/2028.',s:'TÜV SÜD Bautzen',i:['hu']},
 {d:'2026-12-07',k:197517,o:3,t:'Servis',h:'Olej 5W-30 (Stellantis FPW9.55535/03, 6,6 l) + filtr, mezikontrola. Doporučeno: přední kotouče a destičky, lana ruční brzdy, levá manžeta poloosy. Kampaně: žádné otevřené (telefonicky).',s:'Federal Cars Liberec',i:['oil']},
 {d:'2026-12-12',o:3,t:'Oprava',h:'Monitor mrtvého úhlu obnoven odpojením baterie (restart řídicí jednotky). Datum přibližné.',s:'vlastní'}
@@ -222,7 +314,7 @@ const save=()=>{try{localStorage.setItem('sk1',JSON.stringify(user))}catch(e){al
 let dbp;try{dbp=new Promise((ok,ko)=>{const q=indexedDB.open('sk1',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>ok(q.result);q.onerror=()=>ko(q.error)})}catch(e){}
 const tx=async(m,f)=>{const d=await dbp;return new Promise((ok,ko)=>{const t=d.transaction('f',m),q=f(t.objectStore('f'));t.oncomplete=()=>ok(q.result);t.onerror=()=>ko(t.error)})};
 
-const all=()=>[...SEED.map((r,i)=>({...r,id:'s'+i})),...user].sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
+const all=()=>[...SEED.map((r,i)=>({...r,id:'s'+i,lang:i<26?'de':'cs'})),...user].sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
 const pts=()=>all().filter(r=>r.k!=null).sort((a,b)=>a.d<b.d?-1:1);
 function kmAt(r){
  if(r.k!=null)return r.k;
@@ -332,9 +424,9 @@ $('#im').onchange=async e=>{
 defs();render();show('iv');
 </script>
 <script>
-const STORE='sk2', VEHICLE_KEY='sk2-current';
+const STORE='sk2', VEHICLE_KEY='sk2-current', GITHUB_REPO='jeskli11/CarServiceHistory', GITHUB_BRANCH='main';
 const TXT={
- cs:{oil:'Motorový olej + olejový filtr',fuel:'Palivový filtr',air:'Vzduchový filtr',cabin:'Kabinový (pylový/uhlíkový) filtr',brakef:'Brzdová kapalina',cool:'Chladicí kapalina (kontrola pH / výměna)',timing:'Rozvody + vodní pumpa',belt:'Řemen příslušenství',eolys:'Aditivum filtru pevných částic (kontrola hladiny)',fapchk:'Kontrola zanášení filtru pevných částic',hu:'Technická kontrola (HU / STK)',types:['Servis','Oprava','HU/AU','Kampaň','Díly','Kontrola','Jiné'],owners:['Autohaus Hennersdorf (dealer)','Majitel 1 – M. L.','Majitel 2 – M. L.','Já (současný majitel)'],status:{over:'Po termínu',soon:'Brzy',ok:'V pořádku',none:'Bez záznamu'},owner:'Majitel',entries:'záznamů',none:'Nic nenalezeno.',more:'Zobrazit více',less:'Zobrazit méně',edit:'Upravit',remove:'Smazat',open:'Otevřít doklad',attachment:'Doklad',locked:'Nelze smazat: záznam má připojený doklad.',confirm:'Pro potvrzení napište VIN ručně. Vložení není povoleno.',notSet:'Nejprve uložte úplný 17znakový VIN v části Vozidla.',distance:'zbývá',time:'zbývá',next:'Příště',last:'Naposledy',interval:'interval',renewed:'obnoveno',unconfirmed:'nepotvrzeno',noRecord:'V historii není žádný záznam.',addVehicle:'Přidat vozidlo',vehicle:'Vozidlo',type:'Typ',date:'Datum',mileage:'Nájezd v den servisu (km)',work:'Co se dělalo',shop:'Servis nebo mechanik',parts:'Vyměněné díly (značka, typ)',cost:'Cena (volitelně)',receipt:'Doklad (volitelně): PDF',save:'Uložit záznam',newRecord:'Nový servisní záznam',search:'Hledat (díl, servis, popis…)',allTypes:'Všechny typy',history:'Historie',intervals:'Intervaly',backup:'Záloha',cars:'Vozidla',language:'Jazyk',manage:'Spravovat vozidla',sortLabel:'Řadit intervaly podle',sortTime:'Nejdřív podle času',sortDistance:'Nejdřív podle vzdálenosti',historySort:'Řadit historii',timelineSort:'Časová osa — nejnovější',priceSort:'Cena — nejnižší',priceMissing:'Cena neuvedena',emptyKm:'nájezd neuveden'},
+ cs:{oil:'Motorový olej + olejový filtr',fuel:'Palivový filtr',air:'Vzduchový filtr',cabin:'Kabinový (pylový/uhlíkový) filtr',brakef:'Brzdová kapalina',cool:'Chladicí kapalina (kontrola pH / výměna)',timing:'Rozvody + vodní pumpa',belt:'Řemen příslušenství',eolys:'Aditivum filtru pevných částic (kontrola hladiny)',fapchk:'Kontrola zanášení filtru pevných částic',hu:'Technická kontrola (HU / STK)',types:['Servis','Oprava','HU/AU','Kampaň','Díly','Kontrola','Jiné'],owners:['Autohaus Hennersdorf (dealer)','Majitel 1 – M. L.','Majitel 2 – M. L.','Já (současný majitel)'],status:{over:'Po termínu',soon:'Brzy',ok:'V pořádku',none:'Bez záznamu'},owner:'Majitel',entries:'záznamů',none:'Nic nenalezeno.',more:'Zobrazit více',less:'Zobrazit méně',edit:'Upravit',remove:'Smazat',open:'Otevřít doklad',attachment:'Doklad',locked:'Nelze smazat: záznam má připojený doklad.',confirm:'Pro potvrzení napište VIN ručně. Vložení není povoleno.',notSet:'Nejprve uložte úplný 17znakový VIN v části Vozidla.',distance:'zbývá',time:'zbývá',next:'Příště',last:'Naposledy',interval:'interval',renewed:'obnoveno',unconfirmed:'nepotvrzeno',noRecord:'V historii není žádný záznam.',addVehicle:'Přidat vozidlo',vehicle:'Vozidlo',type:'Typ',date:'Datum',mileage:'Nájezd v den servisu (km)',work:'Co se dělalo',shop:'Servis nebo mechanik',parts:'Vyměněné díly (značka, typ)',cost:'Cena (volitelně)',receipt:'Doklad (volitelně): PDF',save:'Uložit záznam',newRecord:'Nový servisní záznam',search:'Hledat (díl, servis, popis…)',allTypes:'Všechny typy',history:'Historie',intervals:'Intervaly',backup:'Záloha',cars:'Vozidla',language:'Jazyk',manage:'Spravovat vozidla',sortLabel:'Řadit intervaly podle',sortTime:'Nejdřív podle času',sortDistance:'Nejdřív podle vzdálenosti',historySort:'Řadit historii',timelineSort:'Časová osa — nejnovější',priceSort:'Cena',priceMissing:'Cena neuvedena',priceRate:'Přepočet do Kč',rate:'kurz',currency:'Měna',priceUp:'Cena vzestupně',priceDown:'Cena sestupně',emptyKm:'nájezd neuveden'},
  de:{oil:'Motoröl + Ölfilter',fuel:'Kraftstofffilter',air:'Luftfilter',cabin:'Innenraumfilter (Pollen-/Aktivkohlefilter)',brakef:'Bremsflüssigkeit',cool:'Kühlmittel (pH-Prüfung / Wechsel)',timing:'Zahnriemen + Wasserpumpe',belt:'Nebenaggregateriemen',eolys:'Partikelfilter-Additiv (Füllstand prüfen)',fapchk:'Partikelfilter auf Rußbeladung prüfen',hu:'Hauptuntersuchung (HU)',types:['Service','Reparatur','HU/AU','Aktion','Teile','Prüfung','Sonstiges'],owners:['Autohaus Hennersdorf (Händler)','Halter 1 – M. L.','Halter 2 – M. L.','Ich (aktueller Halter)'],status:{over:'Überfällig',soon:'Bald fällig',ok:'In Ordnung',none:'Kein Eintrag'},owner:'Halter',entries:'Einträge',none:'Keine Treffer.',more:'Mehr anzeigen',less:'Weniger anzeigen',edit:'Bearbeiten',remove:'Löschen',open:'Beleg öffnen',attachment:'Beleg',locked:'Löschen nicht möglich: Ein Beleg ist angehängt.',confirm:'Zur Bestätigung die FIN manuell eingeben. Einfügen ist nicht erlaubt.',notSet:'Bitte zuerst unter Fahrzeuge eine vollständige 17-stellige FIN speichern.',distance:'verbleibend',time:'verbleibend',next:'Als Nächstes',last:'Zuletzt',interval:'Intervall',renewed:'zurückgesetzt',unconfirmed:'nicht bestätigt',noRecord:'In der Historie gibt es noch keinen Eintrag.',addVehicle:'Fahrzeug hinzufügen',vehicle:'Fahrzeug',type:'Typ',date:'Datum',mileage:'Kilometerstand beim Service (km)',work:'Durchgeführte Arbeiten',shop:'Werkstatt oder Mechaniker',parts:'Ersetzte Teile (Marke, Typ)',cost:'Kosten (optional)',receipt:'Beleg (optional): PDF',save:'Eintrag speichern',newRecord:'Neuer Serviceeintrag',search:'Suchen (Teil, Werkstatt, Beschreibung …)',allTypes:'Alle Typen',history:'Historie',intervals:'Intervalle',backup:'Sicherung',cars:'Fahrzeuge',language:'Sprache',manage:'Fahrzeuge verwalten',sortLabel:'Intervalle sortieren nach',sortTime:'Zuerst nach Zeit',sortDistance:'Zuerst nach Strecke',historySort:'Historie sortieren',timelineSort:'Chronologisch — neueste zuerst',priceSort:'Preis — niedrigster zuerst',priceMissing:'Kein Preis angegeben',emptyKm:'Kilometerstand nicht angegeben'}
 };
 const DE_SEED=[
@@ -368,10 +460,12 @@ const DE_SEED=[
 'Totwinkelassistent durch Abklemmen der Batterie (Neustart des Steuergeräts) wiederhergestellt. Datum ungefähr.'
 ];
 const DE_BY_ID=Object.fromEntries(DE_SEED.map((h,i)=>['s'+i,h]));
-const T=()=>TXT[language], esc2=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const dateText=d=>d?new Date(d+'T00:00').toLocaleDateString(language==='de'?'de-DE':'cs-CZ'):'';
-const fmtKm=n=>new Intl.NumberFormat(language==='de'?'de-DE':'cs-CZ').format(n)+' km';
-let language=localStorage.getItem('sk2-language')==='de'?'de':'cs', cars=[], activeCar='', editRecord='', editLanguage='', editCar='';
+const seedRecords=()=>SEED.map((r,i)=>({...r,id:'s'+i,lang:i<26?'de':'cs'}));
+const T=()=>TXT.cs, esc2=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateText=d=>d?new Date(d+'T00:00').toLocaleDateString('cs-CZ'):'';
+const fmtKm=n=>new Intl.NumberFormat('cs-CZ').format(n)+' km';
+const CURRENCIES={CZK:'česká koruna',EUR:'euro',BGN:'bulharský lev',CHF:'švýcarský frank',DKK:'dánská koruna',GBP:'britská libra',HUF:'maďarský forint',ISK:'islandská koruna',NOK:'norská koruna',PLN:'polský zlotý',RON:'rumunský leu',SEK:'švédská koruna'};
+let descriptionDisplay=localStorage.getItem('sk2-description-display')==='original'?'original':'cs',cars=[],activeCar='',editRecord='',editCar='',historyRenderId=0,carRenderId=0,activePhotoRenderId=0,activeSection='iv',githubToken='',documentPassphrase='';
 try{
  const stored=JSON.parse(localStorage.getItem(STORE)||'null');
  if(stored&&Array.isArray(stored.cars)){cars=stored.cars;activeCar=stored.active||''}
@@ -380,40 +474,105 @@ try{
   cars=[{id:'car-default',name:'Citroën SpaceTourer',model:'Citroën SpaceTourer 2.0 BlueHDi 150, manuální',year:'2017',vin:'VF7VEAHX',records:[...SEED.map((r,i)=>({...r,id:'s'+i})),...legacy.map(r=>({...r,car:'car-default'}))]}];
  }
 }catch(e){cars=[]}
-if(!cars.length)cars=[{id:'car-default',name:'Citroën SpaceTourer',model:'Citroën SpaceTourer 2.0 BlueHDi 150',year:'2017',vin:'VF7VEAHX',records:SEED.map((r,i)=>({...r,id:'s'+i}))}];
-activeCar=cars.some(c=>c.id===activeCar)?activeCar:(localStorage.getItem(VEHICLE_KEY)||cars[0].id);
-if(!cars.some(c=>c.id===activeCar))activeCar=cars[0].id;
+if(!cars.length)cars=[{id:'car-default',name:'Citroën SpaceTourer',model:'Citroën SpaceTourer 2.0 BlueHDi 150',year:'2017',vin:'VF7VEAHX',records:seedRecords()}];
+activeCar=cars.some(c=>c.id===activeCar&&!c.archived)?activeCar:(localStorage.getItem(VEHICLE_KEY)||cars.find(c=>!c.archived)?.id||cars[0].id);
+if(!cars.some(c=>c.id===activeCar&&!c.archived))activeCar=cars.find(c=>!c.archived)?.id||cars[0].id;
+carsNormalize();
 const car=()=>cars.find(c=>c.id===activeCar), records=()=>car().records||[];
+function carsNormalize(){cars.forEach(c=>{c.records||=[];c.documents||=[];c.archived=!!c.archived;c.owners||=OW.map(o=>({name:o.n,period:o.p,licensePlate:'',address:'',birthDate:'',phone:'',email:'',notes:''}));c.owners=c.owners.map((o,i)=>({name:o.name||o.n||OW[i]?.n||`Majitel ${i+1}`,period:o.period||o.p||OW[i]?.p||'',licensePlate:o.licensePlate||'',address:o.address||'',birthDate:o.birthDate||'',phone:o.phone||'',email:o.email||'',notes:o.notes||''}));c.records.forEach(r=>{if(!r.lang){const index=String(r.id||'').startsWith('s')?Number(String(r.id).slice(1)):NaN;r.lang=Number.isInteger(index)?(index<26?'de':'cs'):(r.de?'de':'cs')}if(r.amount==null&&r.c){const legacy=parseLegacyPrice(r.c);if(legacy){r.amount=legacy.amount;r.currency=legacy.currency}}})})}
 const saveAll=()=>{try{localStorage.setItem(STORE,JSON.stringify({cars,active:activeCar}));localStorage.setItem(VEHICLE_KEY,activeCar)}catch(e){alert('Uložení se nezdařilo. Zkontrolujte dostupné úložiště prohlížeče.')}};
 let fileDB;
 const dbReady=()=>fileDB?Promise.resolve(fileDB):new Promise((resolve,reject)=>{const req=indexedDB.open('sk1',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('f'))req.result.createObjectStore('f')};req.onsuccess=()=>{fileDB=req.result;resolve(fileDB)};req.onerror=()=>reject(req.error)});
 const fileTx=async(mode,fn)=>{const db=await dbReady();return new Promise((resolve,reject)=>{const tr=db.transaction('f',mode),req=fn(tr.objectStore('f'));tr.oncomplete=()=>resolve(req?.result);tr.onerror=()=>reject(tr.error);tr.onabort=()=>reject(tr.error)})};
-function translateSeed(r){return language==='de'?(r.de!==undefined?(r.de||r.h):(DE_BY_ID[r.id]||r.h)):r.h}
+const bytesToBase64=bytes=>{let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(binary)};
+const base64ToBytes=value=>Uint8Array.from(atob(value),c=>c.charCodeAt(0));
+function documentFileType(file){return file.type||({pdf:'application/pdf',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'}[file.name.split('.').pop().toLowerCase()]||'')}
+async function encryptDocument(file,password){
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt']);
+ const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,await file.arrayBuffer());
+ return new TextEncoder().encode(JSON.stringify({version:1,salt:bytesToBase64(salt),iv:bytesToBase64(iv),ciphertext:bytesToBase64(new Uint8Array(encrypted))}));
+}
+async function decryptDocument(bytes,password){
+ const packet=JSON.parse(new TextDecoder().decode(bytes));if(packet.version!==1)throw Error('Nepodporovaný formát šifrovaného souboru.');
+ const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:base64ToBytes(packet.salt),iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
+ return await crypto.subtle.decrypt({name:'AES-GCM',iv:base64ToBytes(packet.iv)},key,base64ToBytes(packet.ciphertext));
+}
+async function githubRequest(path,options={}){
+ if(!githubToken)throw Error('Nejprve ověřte GitHub připojení v části Dokumenty.');
+ const response=await fetch(`https://api.github.com/repos/${GITHUB_REPO}/${path}`,{...options,headers:{Accept:'application/vnd.github+json',Authorization:`Bearer ${githubToken}`,'X-GitHub-Api-Version':'2022-11-28',...(options.headers||{})}});
+ if(!response.ok){const detail=await response.json().catch(()=>({}));throw Error(detail.message||`GitHub API odpovědělo stavem ${response.status}.`)}
+ return response.status===204?null:response.json();
+}
+async function uploadEncryptedDocument(file,metadata){
+ if(!githubToken||!documentPassphrase)throw Error('Nejprve ověřte GitHub připojení a zadejte šifrovací heslo v části Dokumenty.');
+ if(documentPassphrase.length<12)throw Error('Šifrovací heslo musí mít alespoň 12 znaků.');
+ const fileType=documentFileType(file),allowed=metadata.kind==='service'||metadata.kind==='report'?['application/pdf']:['application/pdf','image/jpeg','image/png','image/webp'];
+ if(!allowed.includes(fileType))throw Error(metadata.kind==='service'||metadata.kind==='report'?'Nahrát lze pouze PDF.':'Použijte PDF nebo sken JPG, PNG či WebP.');
+ if(file.size>20e6)throw Error('Soubor je větší než 20 MB.');
+ const id=crypto.randomUUID(),repoPath=`data/vehicle-documents/${id}.enc`,encrypted=await encryptDocument(file,documentPassphrase);
+ const saved=await githubRequest(`contents/${repoPath}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Add encrypted vehicle document',branch:GITHUB_BRANCH,content:bytesToBase64(encrypted)})});
+ const doc={id,repoPath,sha:saved.content?.sha||'',fileName:file.name,fileType,uploadedAt:new Date().toISOString(),...metadata};
+ car().documents.push(doc);saveAll();return doc;
+}
+async function removeGithubDocument(doc){
+ if(!doc.sha)throw Error('Chybí revize souboru pro bezpečné odstranění.');
+ await githubRequest(`contents/${doc.repoPath}`,{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Delete encrypted vehicle document',sha:doc.sha,branch:GITHUB_BRANCH})});
+}
+async function openEncryptedDocument(repoPath,fileName,fileType='application/pdf'){
+ if(!documentPassphrase)throw Error('Zadejte šifrovací heslo v části Dokumenty.');
+ const response=await fetch(`https://raw.githubusercontent.com/${GITHUB_REPO}/${GITHUB_BRANCH}/${repoPath}`);
+ if(!response.ok)throw Error(`Šifrovaný soubor se nepodařilo načíst (${response.status}).`);
+ const pdf=await decryptDocument(new Uint8Array(await response.arrayBuffer()),documentPassphrase),url=URL.createObjectURL(new Blob([pdf],{type:fileType}));
+ window.open(url,'_blank','noopener');setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function requireGithubSecrets(){
+ githubToken=$('#githubToken').value.trim();documentPassphrase=$('#documentPassphrase').value;
+ if(!githubToken||documentPassphrase.length<12)throw Error('Zadejte GitHub token a šifrovací heslo alespoň 12 znaků.');
+}
+const PLACEHOLDER_CAR='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200"><path fill="#cbd5ea" d="m48 131 15-46c4-13 13-21 27-23l31-5 25-31c6-8 15-12 25-12h57c12 0 22 6 29 16l22 33c14 3 25 12 30 25l12 43v20h-21a27 27 0 0 1-53 0H120a27 27 0 0 1-53 0H48z"/><path fill="#788bad" d="m103 77 25-4 26-32c3-4 8-7 14-7h57c6 0 11 3 15 8l23 34z"/><path fill="#eef2fa" d="M167 42h27v34h-53zm38 0h19c3 0 6 2 9 5l20 29h-48z"/><path fill="#4a5d81" d="M57 112h16v13H57zm220 0h14v13h-14z"/><circle cx="94" cy="150" r="20" fill="#435574"/><circle cx="94" cy="150" r="9" fill="#eaf0fa"/><circle cx="295" cy="150" r="20" fill="#435574"/><circle cx="295" cy="150" r="9" fill="#eaf0fa"/></svg>');
+const vehiclePhotoKey=id=>'vehicle-photo:'+id,vehiclePhotoUrls=new Map();
+function photoType(file){return file.type||({jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'}[file.name.split('.').pop().toLowerCase()]||'')}
+async function vehiclePhotoUrl(c){
+ if(!c.photo)return'';
+ if(!vehiclePhotoUrls.has(c.id))vehiclePhotoUrls.set(c.id,(async()=>{const file=await fileTx('readonly',s=>s.get(vehiclePhotoKey(c.id)));return file?.blob?URL.createObjectURL(file.blob):''})());
+ return vehiclePhotoUrls.get(c.id);
+}
+function forgetVehiclePhoto(id){const url=vehiclePhotoUrls.get(id);if(url)Promise.resolve(url).then(value=>{if(value)URL.revokeObjectURL(value)});vehiclePhotoUrls.delete(id)}
+async function saveVehiclePhoto(c,file){
+ const type=photoType(file);if(!['image/jpeg','image/png','image/webp'].includes(type)){throw Error('Vyberte obrázek JPG, PNG nebo WebP.')}
+ if(file.size>10e6)throw Error('Fotografie je větší než 10 MB.');
+ await fileTx('readwrite',s=>s.put({name:file.name,type,blob:file},vehiclePhotoKey(c.id)));
+ forgetVehiclePhoto(c.id);c.photo=file.name;c.photoType=type;
+}
+function translateSeed(r){return descriptionDisplay==='original'&&r.lang==='de'?(r.de||DE_BY_ID[r.id]||r.h):r.h}
 const hasPdf=r=>!!r.a&&(r.aType==='application/pdf'||/\.pdf$/i.test(r.a));
 function typeName(type){const i=TXT.cs.types.indexOf(type);return i<0?type:T().types[i]}
-function vehicleSummary(){const c=car();$('#vehicleInfo').textContent=`${c.model||c.name}${c.year?' · '+(language==='de'?'Erstzulassung ':'první registrace ')+c.year:''} · VIN ${c.vin.length===17?c.vin:c.vin+'…'}`}
 function setLanguage(){
- const de=language==='de', t=T();document.documentElement.lang=language;document.title=de?'Serviceheft – '+car().name:'Servisní knížka – '+car().name;
- const texts={h1:de?'Serviceheft':'Servisní knížka',vehicle: t.vehicle,manage:t.manage,tab0:t.intervals,tab1:t.history,tab2:t.newRecord,tab3:t.backup,tab4:t.cars};
- document.querySelector('h1').textContent=texts.h1;$('#manageCars').textContent=t.manage;
- document.querySelectorAll('nav button').forEach((b,i)=>b.textContent=[t.intervals,t.history,t.newRecord,t.backup,t.cars][i]||b.textContent);
- $('#carPick').setAttribute('aria-label',t.vehicle);$('#language').setAttribute('aria-label',t.language);
- $('#q').placeholder=t.search;$('#q').setAttribute('aria-label',de?'Suchen':'Hledat');
+ const t=T();document.documentElement.lang='cs';document.title='Servisní knížka – '+car().name;
+ $('#carPick').setAttribute('aria-label',t.vehicle);
+ $('#descriptionDisplay').value=descriptionDisplay;
+ $('#q').placeholder=t.search;$('#q').setAttribute('aria-label','Hledat');
  $('#intervalControls label').textContent=t.sortLabel;$('#order').innerHTML=`<option value="time">${t.sortTime}</option><option value="distance">${t.sortDistance}</option>`;
- const historyOrder=$('#historyOrder').value||'date';$('#historyOrder').innerHTML=`<option value="date">${t.timelineSort}</option><option value="price">${t.priceSort}</option>`;$('#historyOrder').value=historyOrder;$('#historyOrder').setAttribute('aria-label',t.historySort);
+ const historyOrder=$('#historyOrder').value||'date';$('#historyOrder').innerHTML=`<option value="date">Časová osa — nejnovější</option><option value="priceAsc">Cena vzestupně</option><option value="priceDesc">Cena sestupně</option>`;$('#historyOrder').value=historyOrder;$('#historyOrder').setAttribute('aria-label','Řadit historii');
  $('#tf').innerHTML=`<option value="">${t.allTypes}</option>`+T().types.map((x,i)=>`<option value="${esc2(TXT.cs.types[i])}">${x}</option>`).join('');
- document.querySelector('#ad h2').textContent=editRecord?(de?'Serviceeintrag bearbeiten':'Upravit servisní záznam'):t.newRecord;$('#carFormTitle').textContent=editCar?(de?'Fahrzeug bearbeiten':'Upravit vozidlo'):t.addVehicle;
+ document.querySelector('#ad h2').textContent=editRecord?'Upravit servisní záznam':t.newRecord;$('#carFormTitle').textContent=editCar?'Upravit vozidlo':t.addVehicle;
  document.querySelector('#cars h2').textContent=t.cars;
- $('#carForm button[type=submit]').textContent=editCar?(de?'Änderungen speichern':'Uložit změny'):t.addVehicle;
- const fieldLabels={d:t.date,k:t.mileage,o:t.owner,t:t.type,h:t.work,s:t.shop,p:t.parts,c:t.cost,file:t.receipt};
+ $('#carForm button[type=submit]').textContent=editCar?'Uložit změny':t.addVehicle;
+ const fieldLabels={d:t.date,k:t.mileage,o:t.owner,t:t.type,h:'Popis v češtině',de:'Původní popis v němčině',lang:'Jazyk původního záznamu',s:t.shop,p:t.parts,amount:t.cost,currency:'Měna',file:t.receipt};
  Object.entries(fieldLabels).forEach(([name,text])=>{const el=formControl(name),label=el?.closest('label'),node=label&&[...label.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(node)node.textContent=text+' '});
  const typeSelect=formControl('t');if(typeSelect)[...typeSelect.options].forEach((o,i)=>{o.textContent=T().types[i]||o.textContent});
- const ownerSelect=formControl('o');if(ownerSelect)[...ownerSelect.options].forEach((o,i)=>{o.textContent=T().owners[i]||o.textContent});
- $('#f button[type=submit]').textContent=editRecord?(de?'Änderungen speichern':'Uložit změny'):t.save;
+ const ownerSelect=formControl('o');if(ownerSelect)[...ownerSelect.options].forEach((o,i)=>{o.textContent=ownerLabel(i,false)});
+ const currencySelect=formControl('currency');if(currencySelect){const selected=currencySelect.value||'CZK';currencySelect.innerHTML=Object.entries(CURRENCIES).map(([code,name])=>`<option value="${code}">${code} — ${name}</option>`).join('');currencySelect.value=selected}
+ $('#f button[type=submit]').textContent=editRecord?'Uložit změny':t.save;
  document.querySelectorAll('#ck label').forEach(l=>{const input=l.querySelector('input');if(input)l.lastChild.textContent=T()[input.value]||IV[input.value]?.n||input.value});
- $('#carPick').innerHTML=cars.map(c=>`<option value="${esc2(c.id)}">${esc2(c.name)}</option>`).join('');$('#carPick').value=activeCar;
- vehicleSummary();renderAll();
+ $('#carPick').innerHTML=cars.filter(c=>!c.archived).map(c=>`<option value="${esc2(c.id)}">${esc2(c.name)}</option>`).join('');$('#carPick').value=activeCar;
+ updateDescriptionFields();
+ renderAll();
 }
+const ownerAt=i=>car().owners[i]||{name:T().owners[i]||`Majitel ${i+1}`,period:'',licensePlate:''};
+const ownerLabel=(i,plate=true)=>{const o=ownerAt(i);return`${o.name}${plate&&o.licensePlate?' · '+o.licensePlate:''}`};
 function remaining(){
  const rs=records().slice().sort((a,b)=>a.d.localeCompare(b.d)), today=new Date(), nowIso=new Date().toISOString().slice(0,10);
  let lastKm=null;for(const r of rs){if(r.d<=nowIso&&r.k!=null)lastKm=r.k}
@@ -433,113 +592,242 @@ function remaining(){
 }
 function renderIntervals(){
  const t=T(), today=new Date().toISOString().slice(0,10), kmRecords=records().filter(r=>r.k!=null&&r.d<=today).sort((a,b)=>b.d.localeCompare(a.d)), cur=kmRecords[0];
- $('#km').textContent=cur?fmtKm(cur.k):'—';$('#kmd').textContent=cur?(language==='de'?'laut Eintrag vom ':'dle posledního záznamu z ')+dateText(cur.d)+' · '+(language==='de'?'heute ':'dnes ')+dateText(today):'';
+ $('#km').textContent=cur?fmtKm(cur.k):'—';$('#kmd').textContent=cur?'dle posledního záznamu z '+dateText(cur.d)+' · dnes '+dateText(today):'';
  $('#iv').innerHTML=remaining().map(x=>{
   const name=t[x.k]||x.v.n, status=t.status[x.status];
   if(x.status==='none')return`<div class="iv none"><div class="top"><b>${esc2(name)}</b><span class="chip">${status}</span></div><p class="m">${t.noRecord}</p></div>`;
-  const time=x.timeLeft==null?'':(x.timeLeft<0?(language==='de'?'überfällig um ':'po termínu o '):t.time+' ')+(Math.abs(x.timeLeft)>90?Math.round(Math.abs(x.timeLeft)/30.44)+(language==='de'?' Mon.':' měs.') :Math.abs(x.timeLeft)+(language==='de'?' Tage':' dní'));
-  const dist=x.distLeft==null?'':(x.distLeft<0?(language==='de'?'überfällig um ':'po termínu o '):t.distance+' ')+fmtKm(Math.abs(x.distLeft));
-  return`<div class="iv ${x.status}"><div class="top"><b>${esc2(name)}</b><span class="chip">${status}</span></div><div class="bar"><i style="width:${Math.min(100,Math.max(0,Math.round((1-Math.max(x.timeLeft??0,0)/(x.v.m?x.v.m*30.44:1))*100)))}%"></i></div><div>${[time,dist].filter(Boolean).join(' · ')}</div><div class="m">${t.next}: ${[x.nextKm!=null?fmtKm(x.nextKm):'',x.nextDate?dateText(x.nextDate.toISOString().slice(0,10)):''].filter(Boolean).join(language==='de'?' oder ':' nebo ')} · ${t.interval}: ${[x.v.km?fmtKm(x.v.km):'',x.v.m?x.v.m+(language==='de'?' Mon.':' měs.'):''].filter(Boolean).join(' / ')}</div><div class="m">${t.last}: ${dateText(x.r.d)}${x.r.k!=null?', '+fmtKm(x.r.k):''}</div></div>`;
+  const time=x.timeLeft==null?'':(x.timeLeft<0?'po termínu o ':'zbývá ')+(Math.abs(x.timeLeft)>90?Math.round(Math.abs(x.timeLeft)/30.44)+' měs.':Math.abs(x.timeLeft)+' dní');
+  const dist=x.distLeft==null?'':(x.distLeft<0?'po termínu o ':'zbývá ')+fmtKm(Math.abs(x.distLeft));
+  return`<div class="iv ${x.status}"><div class="top"><b>${esc2(name)}</b><span class="chip">${status}</span></div><div class="bar"><i style="width:${Math.min(100,Math.max(0,Math.round((1-Math.max(x.timeLeft??0,0)/(x.v.m?x.v.m*30.44:1))*100)))}%"></i></div><div>${[time,dist].filter(Boolean).join(' · ')}</div><div class="m">${t.next}: ${[x.nextKm!=null?fmtKm(x.nextKm):'',x.nextDate?dateText(x.nextDate.toISOString().slice(0,10)):''].filter(Boolean).join(' nebo ')} · ${t.interval}: ${[x.v.km?fmtKm(x.v.km):'',x.v.m?x.v.m+' měs.':''].filter(Boolean).join(' / ')}</div><div class="m">${t.last}: ${dateText(x.r.d)}${x.r.k!=null?', '+fmtKm(x.r.k):''}</div></div>`;
  }).join('');
 }
-function renderHistory(){
+async function renderHistory(){
  const q=$('#q').value.toLocaleLowerCase(), type=$('#tf').value, rs=records().filter(r=>(!type||r.t===type)&&JSON.stringify(r).toLocaleLowerCase().includes(q));
+ const ticket=++historyRenderId, order=$('#historyOrder').value;
  const entry=r=>{
   const hasAttachment=!!r.a, pdfAttached=hasPdf(r);
   return`<article class="rc ${r.u?'u':''}" data-id="${esc2(r.id)}">
-  <div class="cardtop"><div><div class="rh"><b>${dateText(r.d)}</b><span>${r.k!=null?fmtKm(r.k):T().emptyKm}</span><i class="tag">${esc2(typeName(r.t))}</i>${$('#historyOrder').value==='price'?`<i class="tag">${esc2(T().owners[r.o]||'')}</i>`:''}<i class="tag">${language==='de'?'Preis':'Cena'}: ${r.c?esc2(r.c):T().priceMissing}</i>${r.u?`<i class="tag w">${T().unconfirmed}</i>`:''}${hasAttachment?`<i class="tag">${pdfAttached?'PDF':T().attachment}</i>`:''}</div><p>${esc2(translateSeed(r))}</p></div><button class="l toggleMore">${T().more}</button></div>
-  <div class="more" hidden>${r.s?`<p class="m">${esc2(r.s)}</p>`:''}${r.p?`<p class="m">${esc2(language==='de'?'Teile: ':'Díly: ')}${esc2(r.p)}</p>`:''}${(r.i||[]).length?`<p class="m">${T().renewed}: ${(r.i||[]).map(k=>esc2(T()[k]||IV[k]?.n||k)).join(', ')}</p>`:''}
+  <div class="cardtop"><div><div class="rh"><b>${dateText(r.d)}</b><span>${r.k!=null?fmtKm(r.k):T().emptyKm}</span><i class="tag">${esc2(typeName(r.t))}</i>${order.startsWith('price')?`<i class="tag">${esc2(ownerLabel(r.o))}</i>`:''}<i class="tag">Cena: ${esc2(formatPrice(r)||T().priceMissing)}</i>${r.u?`<i class="tag w">${T().unconfirmed}</i>`:''}${hasAttachment?`<i class="tag">${pdfAttached?'PDF':T().attachment}</i>`:''}</div><p>${esc2(translateSeed(r))}</p></div><button class="l toggleMore">${T().more}</button></div>
+  <div class="more" hidden>${r.s?`<p class="m">${esc2(r.s)}</p>`:''}${r.p?`<p class="m">Díly: ${esc2(r.p)}</p>`:''}${Number.isFinite(r.czkAmount)?`<p class="m">Přepočet do Kč: ${new Intl.NumberFormat('cs-CZ',{style:'currency',currency:'CZK'}).format(r.czkAmount)} (1 ${esc2(r.currency)} = ${Number(r.fxRate).toFixed(4)} Kč, kurz ${dateText(r.fxDate)})</p>`:''}${(r.i||[]).length?`<p class="m">${T().renewed}: ${(r.i||[]).map(k=>esc2(T()[k]||IV[k]?.n||k)).join(', ')}</p>`:''}
   ${hasAttachment?`<p><button class="l openFile">${T().open}: ${esc2(r.a)}</button></p>`:''}
-  <div class="actions"><button class="l editEntry">${T().edit}</button>${pdfAttached?`<span class="hint">${T().locked}</span>`:`<button class="l danger deleteEntry">${T().remove}</button>`}</div></div></article>`;
+  <div class="actions"><button class="l editEntry">${T().edit}</button>${pdfAttached?`<span class="hint">${T().locked}</span>`:`<button class="l danger deleteEntry">${T().remove}</button>`}${priceAmount(r)==null?`<button class="l addPrice">Přidat cenu</button>`:''}${!hasAttachment?`<button class="l attachPdf">Připojit PDF</button><input class="quickPdfInput" type="file" accept="application/pdf,.pdf" hidden>`:''}</div>
+  ${priceAmount(r)==null?`<div class="quick-price" hidden><label>Cena<input class="quickAmount" type="number" min="0" step="0.01" inputmode="decimal"></label><label>Měna<select class="quickCurrency">${Object.entries(CURRENCIES).map(([code,name])=>`<option value="${code}">${code} — ${esc2(name)}</option>`).join('')}</select></label><div class="actions"><button class="b saveQuickPrice" type="button">Uložit cenu</button><button class="l cancelQuickPrice" type="button">Zrušit</button></div></div>`:''}</div></article>`;
  };
- if($('#historyOrder').value==='price'){
-  const sorted=rs.slice().sort((a,b)=>{const ap=priceAmount(a.c),bp=priceAmount(b.c);if(ap===null)return bp===null?b.d.localeCompare(a.d):1;if(bp===null)return-1;return ap-bp||b.d.localeCompare(a.d)});
+ if(order.startsWith('price')){
+  try{
+   const priced=rs.filter(r=>priceAmount(r)!=null);
+   await Promise.all(priced.map(async r=>{const fx=await rateToCZK(r.d,r.currency||'CZK');r.czkAmount=priceAmount(r)*fx.rate;r.fxRate=fx.rate;r.fxDate=fx.date}));
+  }catch(err){
+   if(ticket!==historyRenderId)return;
+   $('#historyOrder').value='date';
+   alert('Nepodařilo se načíst historický referenční kurz ECB. Řazení cen vyžaduje připojení k internetu. '+err.message);
+   return renderHistory();
+  }
+  if(ticket!==historyRenderId)return;
+  const sorted=rs.slice().sort((a,b)=>{const ap=priceAmount(a)==null?null:a.czkAmount,bp=priceAmount(b)==null?null:b.czkAmount;if(ap===null)return bp===null?b.d.localeCompare(a.d):1;if(bp===null)return-1;return(order==='priceDesc'?bp-ap:ap-bp)||b.d.localeCompare(a.d)});
   $('#hl').innerHTML=sorted.map(entry).join('')||`<p class="m">${T().none}</p>`;
+  saveAll();
  }else{
-  const groups=TXT.cs.owners.map((owner,i)=>({owner:T().owners[i],rows:rs.filter(r=>r.o===i).sort((a,b)=>b.d.localeCompare(a.d))})).reverse().filter(g=>g.rows.length);
+  if(ticket!==historyRenderId)return;
+  const groups=car().owners.map((owner,i)=>({owner:ownerLabel(i),rows:rs.filter(r=>r.o===i).sort((a,b)=>b.d.localeCompare(a.d))})).reverse().filter(g=>g.rows.length);
   $('#hl').innerHTML=groups.map(g=>`<div class="own"><h3>${esc2(g.owner)}</h3><span>${g.rows.length} ${T().entries}</span></div>`+g.rows.map(entry).join('')).join('')||`<p class="m">${T().none}</p>`;
  }
 }
-function priceAmount(value){
- const raw=String(value??'').replace(/\s/g,'').replace(/[^\d,.-]/g,'');if(!raw)return null;
+function parseLegacyPrice(value){
+ const str=String(value??''),currencyMatch=str.match(/\b(EUR|CZK|BGN|CHF|DKK|GBP|HUF|ISK|NOK|PLN|RON|SEK)\b|€|Kč|£/i),currency=currencyMatch?({'€':'EUR','Kč':'CZK','£':'GBP'}[currencyMatch[0]]||currencyMatch[0].toUpperCase()):'CZK';
+ if(/[A-Za-z$¥₹]/.test(str)&&!currencyMatch)return null;
+ const raw=str.replace(/\s/g,'').replace(/[^\d,.-]/g,'');if(!raw)return null;
  const decimalAt=Math.max(raw.lastIndexOf(','),raw.lastIndexOf('.')),hasDecimals=decimalAt>=0&&/^[.,]\d{1,2}$/.test(raw.slice(decimalAt));
  const normalized=hasDecimals?raw.slice(0,decimalAt).replace(/[.,]/g,'')+'.'+raw.slice(decimalAt+1):raw.replace(/[.,]/g,'');
- const amount=Number(normalized);return Number.isFinite(amount)?amount:null;
+ const amount=Number(normalized);return Number.isFinite(amount)?{amount,currency}:null;
+}
+function priceAmount(r){if(Number.isFinite(r?.amount))return r.amount;return r?.c?parseLegacyPrice(r.c)?.amount??null:null}
+function formatPrice(r){const amount=priceAmount(r),currency=r.currency||parseLegacyPrice(r.c)?.currency;if(amount==null||!CURRENCIES[currency])return r.c||'';return new Intl.NumberFormat('cs-CZ',{style:'currency',currency,maximumFractionDigits:2}).format(amount)}
+const rateCache=new Map();
+async function rateToCZK(date,currency){
+ if(currency==='CZK')return{rate:1,date};
+ if(!CURRENCIES[currency])throw Error('Nepodporovaná měna: '+currency);
+ const key=date+':'+currency;if(rateCache.has(key))return rateCache.get(key);
+ const request=(async()=>{const response=await fetch(`https://api.frankfurter.dev/v1/${encodeURIComponent(date)}?base=${encodeURIComponent(currency)}&symbols=CZK`);if(!response.ok)throw Error(`Zdroj kurzu odpověděl stavem ${response.status}.`);const data=await response.json(),rate=Number(data.rates?.CZK);if(!Number.isFinite(rate)||rate<=0||!data.date)throw Error('Pro dané datum a měnu není kurz k dispozici.');return{rate,date:data.date}})();
+ rateCache.set(key,request);try{return await request}catch(err){rateCache.delete(key);throw err}
 }
 function renderCars(){
- $('#carList').innerHTML=cars.map(c=>`<article class="rc"><div class="rh"><b>${esc2(c.name)}</b><span>${esc2(c.model||'')}</span></div><p class="m">VIN: ${esc2(c.vin.length===17?c.vin:c.vin+'…')} · ${c.records.length} ${T().entries}</p><div class="actions"><button class="l selectCar" data-id="${esc2(c.id)}">${language==='de'?'Auswählen':'Vybrat'}</button><button class="l editCar" data-id="${esc2(c.id)}">${T().edit}</button>${cars.length>1?`<button class="l danger deleteCar" data-id="${esc2(c.id)}">${T().remove}</button>`:''}</div></article>`).join('');
+ const ticket=++carRenderId;
+ Promise.all(cars.map(async c=>({c,url:await vehiclePhotoUrl(c)}))).then(items=>{
+  if(ticket!==carRenderId)return;
+  const image=(c,url)=>url?`<img class="vehicle-photo" src="${esc2(url)}" alt="Fotografie vozidla ${esc2(c.name)}">`:`<div class="car-placeholder"><img src="${PLACEHOLDER_CAR}" alt="Ilustrační ikona automobilu"></div>`;
+  $('#carList').innerHTML=items.filter(({c})=>!c.archived).map(({c,url})=>`<article class="rc">${image(c,url)}<div class="rh"><b>${esc2(c.name)}</b><span>${esc2(c.model||'')}</span></div><p class="m">VIN: ${esc2(c.vin.length===17?c.vin:c.vin+'…')} · ${c.records.length} ${T().entries}</p><div class="actions"><button class="l selectCar" data-id="${esc2(c.id)}">Vybrat</button><button class="l editCar" data-id="${esc2(c.id)}">${T().edit}</button><button class="l archiveCar" data-id="${esc2(c.id)}">Archivovat</button><button class="l danger deleteCar" data-id="${esc2(c.id)}">Smazat</button></div></article>`).join('')||'<p class="m">Zatím žádná aktivní vozidla.</p>';
+  $('#archivedList').innerHTML=items.filter(({c})=>c.archived).map(({c,url})=>`<article class="rc">${image(c,url)}<div class="rh"><b>${esc2(c.name)}</b><span class="status-pill">Archivováno</span></div><p class="m">${esc2(c.model||'')} · VIN: ${esc2(c.vin.length===17?c.vin:c.vin+'…')}</p><div class="actions"><button class="l restoreCar" data-id="${esc2(c.id)}">Obnovit</button><button class="l danger deleteArchivedCar" data-id="${esc2(c.id)}">Smazat natrvalo</button></div></article>`).join('')||'<p class="m">Archiv je prázdný.</p>';
+ }).catch(err=>alert('Fotografii vozidla se nepodařilo načíst: '+err.message));
+ renderOwnerList();renderDocumentLists();
 }
-function renderAll(){renderIntervals();renderHistory();renderCars()}
+function renderOwnerList(){
+ $('#ownerList').innerHTML=car().owners.map((o,i)=>`<details class="owner-card"><summary>${esc2(o.name)} <span class="status-pill">${esc2(o.licensePlate||'SPZ neuvedena')}</span></summary><form class="ownerForm" data-index="${i}"><div class="grid"><label>Jméno<input name="name" required value="${esc2(o.name)}"></label><label>Období vlastnictví<input name="period" value="${esc2(o.period)}"></label><label>Registrační značka<input name="licensePlate" value="${esc2(o.licensePlate)}"></label><label>Datum narození<input name="birthDate" type="date" value="${esc2(o.birthDate)}"></label></div><label>Adresa<input name="address" autocomplete="street-address" value="${esc2(o.address)}"></label><div class="grid"><label>Telefon<input name="phone" type="tel" value="${esc2(o.phone)}"></label><label>E-mail<input name="email" type="email" value="${esc2(o.email)}"></label></div><label>Další údaje<textarea name="notes" rows="2">${esc2(o.notes)}</textarea></label><button class="b" type="submit">Uložit údaje</button></form></details>`).join('');
+}
+function renderDocumentLists(){
+ const docs=car().documents||[],card=doc=>`<article class="document-card"><div class="document-meta"><b>${esc2(doc.title)}</b><p class="m">${esc2(doc.fileName)} · ${dateText(doc.uploadedAt?.slice(0,10))} · šifrováno v GitHubu</p></div><div class="actions"><button class="l openRepoDocument" data-id="${esc2(doc.id)}">Otevřít</button><button class="l danger deleteRepoDocument" data-id="${esc2(doc.id)}">Smazat z repozitáře</button></div></article>`;
+ $('#documentList').innerHTML=docs.filter(d=>d.kind!=='report'&&d.kind!=='service').map(card).join('')||'<p class="m">Zatím nebyly nahrány žádné doklady vozidla.</p>';
+ $('#reportList').innerHTML=docs.filter(d=>d.kind==='report').map(doc=>`<article class="document-card"><div class="document-meta"><b>${esc2(doc.title)}</b><p class="m">${esc2(doc.provider||'')} · ${esc2(doc.fileName)} · ${dateText(doc.uploadedAt?.slice(0,10))} · šifrováno v GitHubu</p></div><div class="actions"><button class="l openRepoDocument" data-id="${esc2(doc.id)}">Otevřít</button><button class="l danger deleteRepoDocument" data-id="${esc2(doc.id)}">Smazat z repozitáře</button></div></article>`).join('')||'<p class="m">Zatím nebyly nahrány žádné reporty.</p>';
+}
+async function renderActiveCarPhoto(){
+ const ticket=++activePhotoRenderId,box=$('#activeCarFeature'),c=car();
+ box.hidden=!['iv','hi','ad'].includes(activeSection);
+ if(box.hidden){box.replaceChildren();return}
+ try{const url=await vehiclePhotoUrl(c);if(ticket!==activePhotoRenderId||c.id!==activeCar||!['iv','hi','ad'].includes(activeSection))return;box.innerHTML=`<img src="${esc2(url||PLACEHOLDER_CAR)}" alt="${url?'Fotografie':'Ilustrační ikona'} vozidla ${esc2(c.name)}"><div><b>${esc2(c.name)}</b><p>${esc2(c.model||'')}</p></div>`}catch(err){if(ticket===activePhotoRenderId)alert('Fotografii vozidla se nepodařilo načíst: '+err.message)}
+}
+function renderAll(){renderIntervals();renderHistory();renderCars();renderActiveCarPhoto()}
 function formControl(name){return document.getElementById('f').elements.namedItem(name)}
-const showSection=id=>{document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);$('#intervalControls').hidden=id!=='iv';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id))};
+function updateDescriptionFields(){const german=formControl('lang').value==='de',label=$('#germanDescriptionLabel'),input=formControl('de');label.hidden=!german;input.required=german}
+const showSection=id=>{activeSection=id;document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);$('#intervalControls').hidden=id!=='iv';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));renderActiveCarPhoto()};
 async function askVin(action,c=car()){
  if(c.vin.length!==17){alert(T().notSet);showSection('cars');return false}
- const d=$('#confirmDialog'),input=$('#vinConfirm');$('#confirmTitle').textContent=language==='de'?'Aktion bestätigen':'Potvrdit akci';$('#confirmText').textContent=action;$('#vinHint').textContent=T().confirm;$('#vinLabel').firstChild.textContent=language==='de'?'FIN manuell eingeben (Einfügen nicht erlaubt) ':'Zadejte VIN ručně (vložení není povoleno) ';input.value='';d.showModal();input.focus();
- return new Promise(resolve=>{const done=e=>{e.preventDefault();if(e.submitter?.value!=='ok'){d.close();cleanup();resolve(false);return}if(input.value!==c.vin){alert(language==='de'?'Die FIN stimmt nicht überein.':'VIN nesouhlasí.');input.value='';input.focus();return}d.close();cleanup();resolve(true)},cancel=()=>{cleanup();resolve(false)},cleanup=()=>{d.removeEventListener('submit',done);d.removeEventListener('cancel',cancel)};d.addEventListener('submit',done);d.addEventListener('cancel',cancel)});
+ const d=$('#confirmDialog'),input=$('#vinConfirm');$('#confirmTitle').textContent='Potvrdit akci';$('#confirmText').textContent=action;$('#vinHint').textContent=T().confirm;$('#vinLabel').firstChild.textContent='Zadejte VIN ručně (vložení není povoleno) ';input.value='';d.showModal();input.focus();
+ return new Promise(resolve=>{const done=e=>{e.preventDefault();if(e.submitter?.value!=='ok'){d.close();cleanup();resolve(false);return}if(input.value!==c.vin){alert('VIN nesouhlasí.');input.value='';input.focus();return}d.close();cleanup();resolve(true)},cancel=()=>{cleanup();resolve(false)},cleanup=()=>{d.removeEventListener('submit',done);d.removeEventListener('cancel',cancel)};d.addEventListener('submit',done);d.addEventListener('cancel',cancel)});
 }
 const confirmInput=$('#vinConfirm');confirmInput.addEventListener('paste',e=>e.preventDefault());confirmInput.addEventListener('drop',e=>e.preventDefault());confirmInput.addEventListener('contextmenu',e=>e.preventDefault());confirmInput.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['v','x'].includes(e.key.toLowerCase()))e.preventDefault()});
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showSection(b.dataset.t));
 $('#carPick').onchange=()=>{activeCar=$('#carPick').value;saveAll();setLanguage()};
-$('#language').value=language;$('#language').onchange=()=>{language=$('#language').value;localStorage.setItem('sk2-language',language);setLanguage()};
+$('#descriptionDisplay').value=descriptionDisplay;$('#descriptionDisplay').onchange=()=>{descriptionDisplay=$('#descriptionDisplay').value;localStorage.setItem('sk2-description-display',descriptionDisplay);renderHistory()};
+formControl('lang').onchange=updateDescriptionFields;
 $('#manageCars').onclick=()=>showSection('cars');
 $('#q').oninput=renderHistory;$('#tf').onchange=renderHistory;$('#historyOrder').onchange=renderHistory;$('#order').onchange=renderIntervals;
 $('#hl').onclick=async e=>{
  const article=e.target.closest('article'), id=article?.dataset.id, r=records().find(x=>x.id===id);if(!r)return;
  if(e.target.closest('.toggleMore')){const more=article.querySelector('.more'),open=more.hidden;more.hidden=!open;e.target.textContent=open?T().less:T().more;return}
- if(e.target.closest('.openFile')){try{const file=await fileTx('readonly',s=>s.get(id));if(!file)throw Error('Missing attachment');const url=URL.createObjectURL(file.blob);window.open(url,'_blank','noopener');setTimeout(()=>URL.revokeObjectURL(url),60000)}catch(err){alert('Doklad se nepodařilo otevřít: '+err.message)}return}
+ if(e.target.closest('.addPrice')){const form=article.querySelector('.quick-price');form.hidden=false;form.querySelector('.quickAmount').focus();return}
+ if(e.target.closest('.cancelQuickPrice')){article.querySelector('.quick-price').hidden=true;return}
+ if(e.target.closest('.saveQuickPrice')){
+  const amount=article.querySelector('.quickAmount').value;
+  if(amount===''||!Number.isFinite(Number(amount))||Number(amount)<0){alert('Zadejte platnou nezápornou cenu.');return}
+  r.amount=Number(amount);r.currency=article.querySelector('.quickCurrency').value;delete r.c;delete r.czkAmount;delete r.fxRate;delete r.fxDate;saveAll();renderAll();return
+ }
+ if(e.target.closest('.attachPdf')){article.querySelector('.quickPdfInput').click();return}
+ if(e.target.closest('.openFile')){try{if(r.githubPath)await openEncryptedDocument(r.githubPath,r.a,r.aType||'application/pdf');else{const file=await fileTx('readonly',s=>s.get(id));if(!file)throw Error('Doklad chybí');const url=URL.createObjectURL(file.blob);window.open(url,'_blank','noopener');setTimeout(()=>URL.revokeObjectURL(url),60000)}}catch(err){alert('Doklad se nepodařilo otevřít: '+err.message)}return}
  if(e.target.closest('.deleteEntry')){
   if(hasPdf(r)){alert(T().locked);return}
-  if(!await askVin(language==='de'?'Serviceeintrag löschen?':'Opravdu smazat tento servisní záznam?'))return;
+  if(!await askVin('Opravdu smazat tento servisní záznam?'))return;
   if(r.a)try{await fileTx('readwrite',s=>s.delete(id))}catch(err){alert('Přílohu se nepodařilo odstranit: '+err.message);return}
   car().records=records().filter(x=>x.id!==id);saveAll();renderAll();return
  }
  if(e.target.closest('.editEntry')){
-  if(!await askVin(language==='de'?'Serviceeintrag bearbeiten?':'Opravdu chcete upravit tento servisní záznam?'))return;
-  editRecord=id;editLanguage=language;const f=$('#f');f.d.value=r.d;f.k.value=r.k??'';f.o.value=r.o??0;f.t.value=r.t;f.h.value=translateSeed(r);f.s.value=r.s||'';f.p.value=r.p||'';f.c.value=r.c||'';[...f.querySelectorAll('[name=i]')].forEach(ch=>ch.checked=(r.i||[]).includes(ch.value));showSection('ad');document.querySelector('#ad h2').textContent=language==='de'?'Serviceeintrag bearbeiten':'Servisní záznam upravit';$('#f button[type=submit]').textContent=language==='de'?'Änderungen speichern':'Uložit změny';return
+  if(!await askVin('Opravdu chcete upravit tento servisní záznam?'))return;
+  editRecord=id;const f=$('#f');f.d.value=r.d;f.k.value=r.k??'';f.o.value=r.o??0;f.t.value=r.t;formControl('lang').value=r.lang||'cs';formControl('h').value=r.h||'';formControl('de').value=r.de||DE_BY_ID[r.id]||'';formControl('amount').value=priceAmount(r)??'';formControl('currency').value=r.currency||parseLegacyPrice(r.c)?.currency||'CZK';f.s.value=r.s||'';f.p.value=r.p||'';[...f.querySelectorAll('[name=i]')].forEach(ch=>ch.checked=(r.i||[]).includes(ch.value));updateDescriptionFields();showSection('ad');$('#ad h2').textContent='Upravit servisní záznam';$('#f button[type=submit]').textContent='Uložit změny';return
  }
+};
+$('#hl').onchange=async e=>{
+ const input=e.target.closest('.quickPdfInput'),article=input?.closest('article');if(!input||!article)return;
+ const file=input.files[0];if(!file)return;
+ const r=records().find(x=>x.id===article.dataset.id);if(!r)return;
+ try{requireGithubSecrets();const doc=await uploadEncryptedDocument(file,{kind:'service',title:`Servisní záznam ${dateText(r.d)}`,ownerRecordId:r.id});r.a=file.name;r.aType='application/pdf';r.githubPath=doc.repoPath;r.githubSha=doc.sha;saveAll();renderAll()}
+ catch(err){alert('PDF se nepodařilo zašifrovat nebo uložit do GitHubu: '+err.message)}finally{input.value=''}
 };
 const form=$('#f');
 form.onsubmit=async e=>{
  e.preventDefault();const f=e.currentTarget,v=new FormData(f), old=editRecord?records().find(x=>x.id===editRecord):null;
- const description=v.get('h').trim(), r={...(old||{}),id:old?.id||'u'+Date.now()+Math.random().toString(36).slice(2,7),d:v.get('d'),k:v.get('k')===''?null:+v.get('k'),o:+v.get('o'),t:v.get('t'),h:description,s:v.get('s').trim(),p:v.get('p').trim(),c:v.get('c').trim(),i:v.getAll('i')};
- if(old&&editLanguage==='de'){r.h=old.h;r.de=description}else if(old&&description!==old.h){r.de=''}else if(!old&&language==='de')r.de=description;
- const file=f.file.files[0];if(file){if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){alert('Přiložit lze pouze soubor PDF.');return}if(file.size>20e6){alert('Soubor je větší než 20 MB.');return}try{await fileTx('readwrite',s=>s.put({name:file.name,type:'application/pdf',blob:file},r.id));r.a=file.name;r.aType='application/pdf'}catch(err){alert('PDF se nepodařilo uložit: '+err.message);return}}
+ const amountRaw=String(v.get('amount')||''), amount=amountRaw===''?null:Number(amountRaw);
+ if(amount!==null&&(!Number.isFinite(amount)||amount<0)){alert('Zadejte platnou nezápornou cenu.');return}
+ const r={...(old||{}),id:old?.id||'u'+Date.now()+Math.random().toString(36).slice(2,7),d:v.get('d'),k:v.get('k')===''?null:+v.get('k'),o:+v.get('o'),t:v.get('t'),lang:v.get('lang'),h:v.get('h').trim(),de:v.get('lang')==='de'?v.get('de').trim():'',s:v.get('s').trim(),p:v.get('p').trim(),amount,currency:v.get('currency'),i:v.getAll('i')};
+ delete r.c;delete r.czkAmount;delete r.fxRate;delete r.fxDate;
+ const file=f.file.files[0];if(file){try{requireGithubSecrets();const doc=await uploadEncryptedDocument(file,{kind:'service',title:`Servisní záznam ${dateText(r.d)}`,ownerRecordId:r.id});r.a=file.name;r.aType='application/pdf';r.githubPath=doc.repoPath;r.githubSha=doc.sha}catch(err){alert('PDF se nepodařilo zašifrovat nebo uložit do GitHubu: '+err.message);return}}
  if(old){car().records=records().map(x=>x.id===old.id?r:x)}else car().records.push(r);
- saveAll();editRecord='';editLanguage='';f.reset();f.file.value='';f.d.value=new Date().toISOString().slice(0,10);f.o.value=OW.length-1;const latest=records().filter(x=>x.k!=null).sort((a,b)=>b.d.localeCompare(a.d))[0];f.k.value=latest?.k??'';setLanguage();showSection('hi');
+ saveAll();editRecord='';f.reset();f.file.value='';f.d.value=new Date().toISOString().slice(0,10);f.o.value=OW.length-1;formControl('currency').value='CZK';formControl('lang').value='cs';const latest=records().filter(x=>x.k!=null).sort((a,b)=>b.d.localeCompare(a.d))[0];f.k.value=latest?.k??'';updateDescriptionFields();setLanguage();showSection('hi');
 };
 $('#qb').onclick=()=>{const k=+$('#qk').value;if(!Number.isFinite(k)||k<=0)return;car().records.push({id:'u'+Date.now()+Math.random().toString(36).slice(2,7),d:new Date().toISOString().slice(0,10),k,o:OW.length-1,t:'Jiné',h:'Údaj o nájezdu (tachometr)',s:'',i:[]});saveAll();$('#qk').value='';renderAll()};
 $('#carForm').onsubmit=async e=>{
  e.preventDefault();const f=e.currentTarget,v=new FormData(f), vin=String(v.get('vin')).trim().toUpperCase();
  if(!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)){alert('VIN/FIN musí mít 17 platných znaků.');return}
+ const photo=f.elements.namedItem('photo').files[0];
+ if(photo&&!['image/jpeg','image/png','image/webp'].includes(photoType(photo))){alert('Vyberte obrázek JPG, PNG nebo WebP.');return}
+ if(photo&&photo.size>10e6){alert('Fotografie je větší než 10 MB.');return}
  if(editCar){
   const c=cars.find(x=>x.id===editCar);
-  if(c.vin.length===17&&!await askVin(language==='de'?'Fahrzeugdaten ändern?':'Opravdu upravit údaje vozidla?'))return;
+  if(c.vin.length===17&&!await askVin('Opravdu upravit údaje vozidla?'))return;
+  if(photo)try{await saveVehiclePhoto(c,photo)}catch(err){alert('Fotografii vozidla se nepodařilo uložit: '+err.message);return}
   c.name=String(v.get('name')).trim();c.model=String(v.get('model')).trim();c.year=String(v.get('year')||'');c.vin=vin;editCar='';
- }else {const added={id:'car'+Date.now(),name:String(v.get('name')).trim(),model:String(v.get('model')).trim(),year:String(v.get('year')||''),vin,records:[]};cars.push(added);activeCar=added.id}
- saveAll();f.reset();$('#carFormTitle').textContent=T().addVehicle;setLanguage();showSection('cars');
+ }else {
+  const added={id:'car'+Date.now(),name:String(v.get('name')).trim(),model:String(v.get('model')).trim(),year:String(v.get('year')||''),vin,records:[],documents:[],archived:false,owners:OW.map(o=>({name:o.n,period:o.p,licensePlate:'',address:'',birthDate:'',phone:'',email:'',notes:''}))};
+  if(photo)try{await saveVehiclePhoto(added,photo)}catch(err){alert('Fotografii vozidla se nepodařilo uložit: '+err.message);return}
+  cars.push(added);activeCar=added.id;
+ }
+ saveAll();f.reset();$('#removeCarPhoto').hidden=true;$('#carFormTitle').textContent=T().addVehicle;setLanguage();showSection('cars');
 };
-$('#carList').onclick=async e=>{
+$('#removeCarPhoto').onclick=async()=>{
+ const c=cars.find(x=>x.id===editCar);if(!c?.photo)return;
+ try{await fileTx('readwrite',s=>s.delete(vehiclePhotoKey(c.id)));forgetVehiclePhoto(c.id);c.photo='';c.photoType='';saveAll();renderAll();$('#removeCarPhoto').hidden=true}
+ catch(err){alert('Fotografii vozidla se nepodařilo odstranit: '+err.message)}
+};
+$('#cars').onclick=async e=>{
  const b=e.target.closest('button');if(!b)return; const c=cars.find(x=>x.id===b.dataset.id);if(!c)return;
  if(b.classList.contains('selectCar')){activeCar=c.id;saveAll();setLanguage();showSection('iv')}
- if(b.classList.contains('editCar')){editCar=c.id;const f=$('#carForm'),el=n=>f.elements.namedItem(n);el('name').value=c.name;el('model').value=c.model;el('year').value=c.year;el('vin').value=c.vin;setLanguage();f.scrollIntoView({behavior:'smooth'})}
- if(b.classList.contains('deleteCar')){
-  if(cars.length<2)return alert(language==='de'?'Mindestens ein Fahrzeug muss vorhanden sein.':'Musí zůstat alespoň jedno vozidlo.');
-  if(!await askVin(language==='de'?'Fahrzeug und gesamte Historie löschen?':'Opravdu smazat vozidlo i celou jeho historii?',c))return;
-  try{for(const r of c.records)if(r.a)await fileTx('readwrite',s=>s.delete(r.id))}catch(err){alert('Přílohy se nepodařilo odstranit: '+err.message);return}
-  cars=cars.filter(x=>x.id!==c.id);if(activeCar===c.id)activeCar=cars[0].id;saveAll();setLanguage();
+ if(b.classList.contains('editCar')){editCar=c.id;const f=$('#carForm'),el=n=>f.elements.namedItem(n);el('name').value=c.name;el('model').value=c.model;el('year').value=c.year;el('vin').value=c.vin;$('#removeCarPhoto').hidden=!c.photo;setLanguage();f.scrollIntoView({behavior:'smooth'})}
+ if(b.classList.contains('archiveCar')){
+  if(cars.filter(x=>!x.archived).length<2){alert('Archivieren Sie nicht das letzte aktive Fahrzeug.');return}
+  if(!confirm(`Fahrzeug „${c.name}“ archivieren? Es lässt sich jederzeit wiederherstellen.`))return;
+  c.archived=true;if(activeCar===c.id)activeCar=cars.find(x=>!x.archived)?.id;saveAll();setLanguage();return
  }
+ if(b.classList.contains('restoreCar')){c.archived=false;saveAll();setLanguage();return}
+ if(b.classList.contains('deleteCar')||b.classList.contains('deleteArchivedCar')){
+  if(!c.archived&&cars.filter(x=>!x.archived).length<2){alert('Musí zůstat alespoň jedno aktivní vozidlo.');return}
+  if(!await askVin(`Opravdu trvale smazat vozidlo „${c.name}“ s jeho historií a dokumenty?`,c))return;
+  try{
+   for(const doc of c.documents||[])await removeGithubDocument(doc);
+   for(const r of c.records||[])if(r.a&&!r.githubPath)await fileTx('readwrite',s=>s.delete(r.id));
+   if(c.photo)await fileTx('readwrite',s=>s.delete(vehiclePhotoKey(c.id)));
+  }catch(err){alert('Fahrzeug oder Dokumente konnten nicht vollständig gelöscht werden: '+err.message);return}
+  forgetVehiclePhoto(c.id);if(editCar===c.id){editCar='';$('#carForm').reset();$('#removeCarPhoto').hidden=true}cars=cars.filter(x=>x.id!==c.id);if(activeCar===c.id)activeCar=cars.find(x=>!x.archived)?.id||cars[0]?.id;saveAll();setLanguage();
+ }
+};
+$('#ownerList').onsubmit=e=>{
+ const form=e.target.closest('.ownerForm');if(!form)return;e.preventDefault();
+ const index=Number(form.dataset.index),data=new FormData(form),owner=car().owners[index];if(!owner)return;
+ for(const field of ['name','period','licensePlate','birthDate','address','phone','email','notes'])owner[field]=String(data.get(field)||'').trim();
+ saveAll();renderOwnerList();renderHistory();
+};
+async function submitDocument(form,kind){
+ const data=new FormData(form),file=form.elements.namedItem('file').files[0];
+ if(!file){alert('Vyberte soubor PDF.');return}
+ try{
+  requireGithubSecrets();
+  const metadata={kind:String(data.get('kind')||kind),title:String(data.get('title')).trim(),provider:String(data.get('provider')||'').trim()};
+  await uploadEncryptedDocument(file,metadata);
+  form.reset();renderDocumentLists();
+ }catch(err){alert('Dokument se nepodařilo zašifrovat nebo uložit do GitHubu: '+err.message)}
+}
+$('#documentForm').onsubmit=async e=>{e.preventDefault();await submitDocument(e.currentTarget,$('#documentForm [name=kind]').value)};
+$('#reportForm').onsubmit=async e=>{e.preventDefault();await submitDocument(e.currentTarget,'report')};
+$('#connectGithub').onclick=async()=>{
+ try{requireGithubSecrets();const repo=await githubRequest('');if(repo.full_name!==GITHUB_REPO)throw Error('Ověřený repozitář nesouhlasí.');$('#githubStatus').textContent=`Připojeno k ${repo.full_name}. Heslo i token zůstávají pouze v této relaci.`}
+ catch(err){githubToken='';documentPassphrase='';$('#githubStatus').textContent='';alert('GitHub připojení se nepodařilo ověřit: '+err.message)}
+};
+for(const root of ['#docs','#reports'])$(root).onclick=async e=>{
+ const button=e.target.closest('.openRepoDocument,.deleteRepoDocument');if(!button)return;
+ const doc=car().documents.find(x=>x.id===button.dataset.id);if(!doc)return;
+ if(button.classList.contains('openRepoDocument')){
+  try{documentPassphrase=$('#documentPassphrase').value||documentPassphrase;await openEncryptedDocument(doc.repoPath,doc.fileName,doc.fileType||'application/pdf')}
+  catch(err){alert('Dokument se nepodařilo dešifrovat nebo otevřít: '+err.message)}
+  return
+ }
+ if(!confirm(`Smazat „${doc.title}“ z repozitáře?`))return;
+ try{requireGithubSecrets();await removeGithubDocument(doc);car().documents=car().documents.filter(x=>x.id!==doc.id);saveAll();renderDocumentLists()}
+ catch(err){alert('Dokument se nepodařilo smazat z GitHubu: '+err.message)}
 };
 // Vehicle creation/editing is handled by the same form; the initial partial VIN can be replaced to enable confirmations.
 $('#ex').onclick=async()=>{
- try{const files={};for(const c of cars)for(const r of c.records)if(r.a){const x=await fileTx('readonly',s=>s.get(r.id));if(x)files[r.id]={name:x.name,type:x.type,data:await new Promise((ok,ko)=>{const rd=new FileReader();rd.onload=()=>ok(rd.result);rd.onerror=()=>ko(rd.error);rd.readAsDataURL(x.blob)})}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:2,cars,active:activeCar,files})],{type:'application/json'}));a.download='servisni-knizka-zaloha-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)
+ try{const files={},photos={};for(const c of cars){
+  for(const r of c.records)if(r.a){const x=await fileTx('readonly',s=>s.get(r.id));if(x)files[r.id]={name:x.name,type:x.type,data:await new Promise((ok,ko)=>{const rd=new FileReader();rd.onload=()=>ok(rd.result);rd.onerror=()=>ko(rd.error);rd.readAsDataURL(x.blob)})}}
+  if(c.photo){const x=await fileTx('readonly',s=>s.get(vehiclePhotoKey(c.id)));if(x)photos[c.id]={name:x.name,type:x.type,data:await new Promise((ok,ko)=>{const rd=new FileReader();rd.onload=()=>ok(rd.result);rd.onerror=()=>ko(rd.error);rd.readAsDataURL(x.blob)})}}
+ }
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:2,cars,active:activeCar,files,photos})],{type:'application/json'}));a.download='servisni-knizka-zaloha-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)
  }catch(err){alert('Zálohu se nepodařilo vytvořit: '+err.message)}
 };
 $('#im').onchange=async e=>{
- try{const j=JSON.parse(await e.target.files[0].text());if(!Array.isArray(j.cars)&&!(j.v===1&&Array.isArray(j.records)))throw Error('Neplatná záloha');if(!confirm(language==='de'?'Fahrzeugdaten durch Sicherung ersetzen?':'Nahradit všechna vozidla a záznamy daty ze zálohy?'))return;
+ try{const j=JSON.parse(await e.target.files[0].text());if(!Array.isArray(j.cars)&&!(j.v===1&&Array.isArray(j.records)))throw Error('Neplatná záloha');if(!confirm('Nahradit všechna vozidla a záznamy daty ze zálohy?'))return;
   if(j.v===2){cars=j.cars;activeCar=cars.some(c=>c.id===j.active)?j.active:cars[0]?.id}
-  else {car().records=[...SEED.map((r,i)=>({...r,id:'s'+i})),...j.records];activeCar=car().id}
+  else {car().records=[...seedRecords(),...j.records];activeCar=car().id}
+  carsNormalize();
+  if(!cars.some(c=>c.id===activeCar&&!c.archived))activeCar=cars.find(c=>!c.archived)?.id||cars[0]?.id||'';
   for(const[id,f]of Object.entries(j.files||{})){const blob=await(await fetch(f.data)).blob();await fileTx('readwrite',s=>s.put({name:f.name,type:f.type,blob},id));const r=cars.flatMap(c=>c.records).find(x=>x.id===id);if(r&&f.type==='application/pdf')r.aType='application/pdf'}
+  for(const[id,f]of Object.entries(j.photos||{})){const blob=await(await fetch(f.data)).blob();await fileTx('readwrite',s=>s.put({name:f.name,type:f.type,blob},vehiclePhotoKey(id)))}
   if(!cars.length)throw Error('Záloha neobsahuje žádné vozidlo.');saveAll();setLanguage();showSection('hi')
  }catch(err){alert('Zálohu se nepodařilo obnovit: '+err.message)}finally{e.target.value=''}
 };
