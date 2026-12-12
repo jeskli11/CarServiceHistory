@@ -4,6 +4,6 @@ Browser-based service history for multiple vehicles. Open `index.html` directly;
 
 The included Citroën record only contains a partial VIN. Add the complete 17-character VIN under **Vozidla** before editing or deleting records, or before removing a vehicle; confirmations require typing the VIN manually.
 
-The interface and seeded history can be switched between Czech and German.
+The interface stays in Czech. The description display can switch between Czech descriptions and each entry's original language; German source entries are shown in German, while Czech entries remain Czech in either mode.
 
-History cards show the recorded price when available. Use the history sort selector to switch between newest-first timeline order and lowest-to-highest numeric price; entries without prices appear last. Different currencies are not converted.
+History cards show the recorded price when available. Prices can be entered in European currencies and sorted ascending or descending after conversion to CZK using the ECB daily reference rate for the service date (the last available rate is used on non-working days). Non-CZK price sorting requires an internet connection. Entries without prices appear last.
